@@ -21,6 +21,9 @@
 "mdk-arm\objects\wifi_ufo.o"
 "mdk-arm\objects\startup_stm32l476xx.o"
 "mdk-arm\objects\system_stm32l4xx.o"
+"mdk-arm\objects\motor.o"
+"mdk-arm\objects\brushed.o"
+"mdk-arm\objects\brushless.o"
 --library_type=microlib --strict --scatter "MDK-ARM\Objects\BlueBird.sct"
 --diag_suppress=L6329 --summary_stderr --info summarysizes --map --load_addr_map_info --xref --callgraph --symbols
 --info sizes --info totals --info unused --info veneers

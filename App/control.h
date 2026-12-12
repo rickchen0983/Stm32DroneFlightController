@@ -91,6 +91,7 @@
 #define EXIT_250 250
 
 extern void FlightPidControl(float FightControlTime);
+extern int16_t motor[4];
 extern void MotorControl(void);
 extern void Mode_Controler(float dt);
 #endif

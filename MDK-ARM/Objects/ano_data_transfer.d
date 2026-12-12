@@ -8,7 +8,8 @@ mdk-arm/objects/ano_data_transfer.o: \
   C:\Keil_v5\ARM\ARMCLANG\Bin\..\include\arm_acle.h CMSIS\mpu_armv7.h \
   CMSIS\system_stm32l4xx.h \
   C:\Keil_v5\ARM\ARMCLANG\Bin\..\include\stddef.h \
-  App\Communiocation\receiver_config.h App\ALL_DATA.h App\board.h \
+  App\Communiocation\receiver_config.h App\Motor\motor.h \
+  App\Motor\motor_config.h App\ALL_DATA.h App\board.h \
   App\Communiocation\nrf24l01.h App\SPI.h \
   C:\Keil_v5\ARM\ARMCLANG\Bin\..\include\string.h App\LED.h App\sys.h \
   App\delay.h App\ALL_DATA.h App\ALL_DEFINE.h App\INIT.h App\I2C.h \

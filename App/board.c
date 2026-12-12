@@ -50,78 +50,19 @@ void board_leds(void)
     pin(GPIOE, 8, 1, 0);
 }
 
-static volatile uint32_t last_rc, last_loop;
-static volatile int running, valid_rc;
-
-void pwm_stop(void)
+void board_motor_pins(void)
 {
-    TIM1->BDTR &= ~TIM_BDTR_MOE;
-    TIM2->CCER = 0;
-    PWM0 = PWM1 = PWM2 = PWM3 = 0;
-#if RECEIVER_TYPE != RX_NRF24
-    serial_receiver_reset();
-#endif
-    valid_rc = 0;
-    ALL_flag.unlock = 0;
-}
-
-void pwm_init(void)
-{
-    RCC->APB2ENR |= RCC_APB2ENR_TIM1EN;
-    RCC->APB1ENR1 |= RCC_APB1ENR1_TIM2EN;
-    (void)RCC->APB1ENR1;
-    pwm_stop();
-    TIM1->PSC = TIM2->PSC = 3;
-    TIM1->ARR = TIM2->ARR = 999;
-    TIM1->CCMR1 = TIM2->CCMR1 = 0x6800; // CH2 PWM1, preload
-    TIM1->CCMR2 = 0x6868;
-    TIM1->CCER = TIM_CCER_CC2E | TIM_CCER_CC3E | TIM_CCER_CC4E;
-    TIM1->EGR = TIM2->EGR = TIM_EGR_UG;
-    TIM1->CR1 = TIM2->CR1 = TIM_CR1_CEN;
-    pin(GPIOE, 11, 2, 1);
+    pin(GPIOE, 10, 2, 1); // TIM1_CH2N, PE11 stays high.
     pin(GPIOE, 13, 2, 1);
     pin(GPIOE, 14, 2, 1);
-    pin(GPIOB, 3, 2, 1);
+    // R33 pulls PB3 high. Drive it low while TIM2 is disconnected.
+    GPIOB->BRR = 1u << 3;
+    pin(GPIOB, 3, 1, 1);
     GPIOB->PUPDR |= 2u << 6;
-    GPIOE->PUPDR |= (2u << 22) | (2u << 26) | (2u << 28);
+    GPIOE->PUPDR |= (2u << 20) | (2u << 26) | (2u << 28);
 }
 
-void radio_received(void)
-{
-    radio_received_at(SysTick_count);
-}
-
-uint8_t radio_link_valid(void)
-{
-    return valid_rc && SysTick_count - last_rc <= 100u;
-}
-
-void radio_received_at(uint32_t ms)
-{
-    last_rc = ms;
-    valid_rc = 1;
-}
-
-void pwm_guard(void)
-{
-    last_loop = SysTick_count;
-    if(MPU_Err || NRF_Err || !valid_rc || last_loop - last_rc > 100)
-    {
-        pwm_stop();
-        return;
-    }
-    if(ALL_flag.unlock != 1)
-    {
-        TIM1->BDTR = 0;
-        TIM2->CCER = 0;
-        PWM0 = PWM1 = PWM2 = PWM3 = 0;
-        return;
-    }
-#if ENABLE_MOTORS
-    TIM1->BDTR = TIM_BDTR_MOE;
-    TIM2->CCER = TIM_CCER_CC2E;
-#endif
-}
+static volatile int running;
 
 void SysTick_Handler(void)
 {
@@ -130,10 +71,7 @@ void SysTick_Handler(void)
     {
         return;
     }
-    if(SysTick_count - last_loop > 10 || SysTick_count - last_rc > 100)
-    {
-        pwm_stop();
-    }
+    motor_watchdog_tick();
     if(!(SysTick_count & 1))
     {
         Loop_check();
@@ -176,7 +114,7 @@ float micros(void)
 #define IIC_SDA_PIN 7
 #else
 #define IIC_PORT GPIOE
-#define IIC_SCL_PIN 10
+#define IIC_SCL_PIN 15
 #define IIC_SDA_PIN 12
 #endif
 #define SCL (1u << IIC_SCL_PIN)
@@ -276,10 +214,11 @@ void SPI_Config(void)
 {
     GPIOH->BSRR = 2;
     GPIOD->BRR = 1;
-    GPIOE->BRR = (1u << 10) | (1u << 15);
+    GPIOH->BRR = 1u; // PH0 is SCK on the stock board, HSE unused.
+    GPIOE->BRR = 1u << 15;
     pin(GPIOH, 1, 1, 0);
     pin(GPIOD, 0, 1, 0);
-    pin(GPIOE, 10, 1, 0);
+    pin(GPIOH, 0, 1, 0);
     pin(GPIOE, 12, 0, 0);
     pin(GPIOE, 15, 1, 0);
     GPIOE->PUPDR |= 2u << 24;
@@ -295,12 +234,12 @@ uint8_t SPI_RW(uint8_t x)
         __NOP();
         __NOP();
         __NOP();
-        GPIOE->BSRR = 1u << 10;
+        GPIOH->BSRR = 1u;
         __NOP();
         __NOP();
         __NOP();
         v = (v << 1) | ((GPIOE->IDR >> 12) & 1);
-        GPIOE->BRR = 1u << 10;
+        GPIOH->BRR = 1u;
     }
     return v;
 }
@@ -378,6 +317,9 @@ static void report(const char *s)
 int main(void)
 {
     clock_init();
+    // MB1184C U16 shares PE10..PE15. Deselect it before any bus activity.
+    GPIOE->BSRR = 1u << 11;
+    pin(GPIOE, 11, 1, 0);
     ALL_Init();
     if(MPU_Err || NRF_Err)
     {
@@ -397,7 +339,7 @@ int main(void)
         }
     }
     tail = head;
-    last_loop = SysTick_count;
+    motor_watchdog_start();
     uint32_t last_display = SysTick_count - 50u;
     running = 1;
     for(;;)
@@ -406,9 +348,7 @@ int main(void)
         if(SysTick_count - last_display >= 50u)
         {
             last_display = SysTick_count;
-            uint8_t enabled = (TIM1->BDTR & TIM_BDTR_MOE) && (TIM2->CCER & TIM_CCER_CC2E);
-            uint8_t command = PWM0 || PWM1 || PWM2 || PWM3;
-            lcd_update(valid_rc, ALL_flag.unlock == 1, enabled, command);
+            lcd_update(radio_link_valid(), ALL_flag.unlock == 1, motor_outputs_enabled(), motor_command_active());
         }
         if(head != tail)
         {

@@ -6,4 +6,5 @@ mdk-arm/objects/lcd_status.o: App\lcd_status.c App\lcd_status.h \
   C:\Keil_v5\ARM\ARMCLANG\Bin\..\include\arm_acle.h CMSIS\mpu_armv7.h \
   CMSIS\system_stm32l4xx.h \
   C:\Keil_v5\ARM\ARMCLANG\Bin\..\include\stddef.h \
-  App\Communiocation\receiver_config.h
+  App\Communiocation\receiver_config.h App\Motor\motor.h \
+  App\Motor\motor_config.h

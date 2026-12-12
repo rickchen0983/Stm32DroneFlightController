@@ -6,5 +6,6 @@ mdk-arm/objects/imu.o: App\imu.c App\imu.h App\ALL_DATA.h App\board.h \
   C:\Keil_v5\ARM\ARMCLANG\Bin\..\include\arm_acle.h CMSIS\mpu_armv7.h \
   CMSIS\system_stm32l4xx.h \
   C:\Keil_v5\ARM\ARMCLANG\Bin\..\include\stddef.h \
-  App\Communiocation\receiver_config.h App\myMath.h \
+  App\Communiocation\receiver_config.h App\Motor\motor.h \
+  App\Motor\motor_config.h App\myMath.h \
   C:\Keil_v5\ARM\ARMCLANG\Bin\..\include\math.h

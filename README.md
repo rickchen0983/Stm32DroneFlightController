@@ -1,6 +1,65 @@
 # BlueBird V2.0 • STM32L476G-DISCO
 
+[MAK 5 吋四軸機零件表（BOM）](BOM.md)
+
 適用 MB1184、STM32L476VGT6。以原始 FLY_TYPE=1 四軸設定移植。僅供學習，保留原作者的非商用聲明。尚未完成實板電氣及飛行驗證。
+
+## MB1184C 新版接線（依開發板白字）
+
+**先斷電、拆槳，勿混用舊韌體與新線路。** ESC1 從 PE11 移至 PE10。串口接收器模式的 MPU6050 SCL 從 PE10 移至 PE15。只有 nRF24 模式需要將 SCK 從 PE10 移至 PH0。預設 ELRS，馬達輸出關閉。
+
+[電源與共地圖](Wiring/Power_GND.png) · [完整 ESC 與配電 PDF](Wiring/Brushless.pdf) · [接收器 PDF](Wiring/Wiring.pdf)
+
+| 裝置 | 板面白字 | 備註 |
+|---|---|---|
+| ELRS TX / SBUS OUT / iBUS SERVO | PB7 | 三選一，USART1_RX，3.3 V 邏輯。板載 I²C1 音訊與 CN2 共用此線，不同時使用 |
+| MPU6050 SCL / SDA（串口模式） | PE15 / PE12 | 軟體 I²C，3.3 V 上拉，AD0 接 GND |
+| ESC1 / ESC2 / ESC3 / ESC4 | PE10 / PE13 / PE14 / PB3 | TIM1_CH2N、TIM1_CH3、TIM1_CH4、TIM2_CH2。使用 SWD 並關閉 SWO |
+| 板載 U16 Flash | PE11 | 保持片選高電位，勿外接或啟用 QSPI |
+
+PE10 至 PE15 與 U16 共用。程式先將 PE11 拉高再設定其他腳。TIM1 僅啟用通道 2 的 N 輸出，CC2E=0、CC2NE=1。PB3 有板載上拉，停用時由 GPIO 拉低。復位到初始化完成間仍要靠外部驅動器保持關閉。實板尚未驗證，先以示波器量測四路的極性、週期、脈寬、上鎖及失聯狀態。
+
+### 台架供電
+
+- 開發板由 ST-LINK USB 供電。依 UM1879 第 16～17 頁，USB 枚舉後整板加外接負載不超過 300 mA，排針供給的外接負載合計須低於 100 mA。兩個限制都要符合。
+- 3V3 僅供相容且電流符合限制的模組。接收器建議使用獨立穩壓電源，依手冊核對輸入電壓與峰值電流。5V_I 為輸入，5V_U、VUSB 為 USB 電源網路，外部電源正極不要回接板上電源。
+- 左排 4 個、右排 5 個 GND 共 9 孔。一般非隔離式 ESC 的訊號地、接收器地、穩壓負極及 MPU 地共接 GND，可用端子分接。馬達大電流正負線直接走電池與分電板。各 ESC 的 BEC 正極分別絕緣，不互接。
+
+## 馬達介面切換
+
+[control.c](App/control.c) 的 MotorControl() 計算四軸混控。每 2 ms 排程器接著呼叫 [motor.c](App/Motor/motor.c) 的 pwm_guard()，檢查上鎖、失聯與感測器狀態，再呼叫所選驅動。板上 GPIO 由 board_motor_pins() 設定。
+
+| 模式 | 計時器與輸出換算 |
+|---|---|
+| 有刷 | [brushed.c](App/Motor/brushed.c) 的 brushed_init()、brushed_write() |
+| 無刷 | [brushless.c](App/Motor/brushless.c) 的 brushless_init()、brushless_start()、brushless_write() |
+
+
+在 Keil 的 Motor 群組編輯 [App/Motor/motor_config.h](App/Motor/motor_config.h)，改完後 Rebuild。設定與接收器、FLY_TYPE 分開。此版本預選無刷 PWM，維持 ENABLE_MOTORS 為 0。
+
+| MOTOR_TYPE 設定 | 介面 | TIM1、TIM2（72 MHz） |
+|---|---|---|
+| MOTOR_BRUSHED | 有刷外部驅動器，0～100% 占空比 | PSC 3、ARR 999，18 kHz |
+| MOTOR_BRUSHLESS_PWM | 一般單向航模 ESC，1000～2000 μs | PSC 71、ARR 19999，50 Hz |
+
+```c
+#define MOTOR_TYPE MOTOR_BRUSHLESS_PWM
+#define ENABLE_MOTORS 0
+```
+
+ENABLE_MOTORS 為 0 時僅更新比較暫存器，實體脈波關閉。為 1 時仍需有效連線、感測器正常並完成解鎖。請先斷開動力電池、取下螺旋槳，以邏輯分析儀量測四個輸出。確認 ESC 接受 3.3 V 邏輯及上述週期和端點。雙向電變、DShot、OneShot 不適用。50 Hz 是台架驗證設定，未經飛行測試。
+
+無刷模式解鎖後先保持油門 950～1050 至少 2 秒，輸出最低命令，期間油門超出範圍會重新上鎖。2 秒是韌體等待時間，無法偵測 ESC 是否就緒。原混控需油門高於 1100 才進入運轉流程。上鎖、感測器異常、失聯逾 100 ms 或主迴圈停頓逾 10 ms 時關閉脈波，恢復後需重新解鎖。電變自身的斷訊反應依實際型號確認。
+
+[一般 PWM 電變的脈寬與相容性說明](https://ardupilot.org/plane/docs/common-brushless-escs.html)
+
+## 無刷馬達、ESC、ELRS 與 MPU6050 接線總圖
+
+[三頁 A4 PDF](Wiring/Brushless.pdf) · [可縮放網頁](Wiring/Brushless.html) · [四合一 ESC](Wiring/Brushless_4in1.png) · [四顆獨立 ESC 與分電板](Wiring/Brushless_Individual.png)
+
+圖中採 RX_ELRS_CRSF、3.3 V 相容 MPU6050 模組及 ST-LINK USB 台架供電。接線依功能標示，插座腳序、輸入電壓及協定須核對實際型號。虛線為 ESC 訊號，台架版預設不輸出。拆槳並斷開動力電池後再接線。
+
+排針依 [ST UM1879 表 7](https://www.st.com/resource/en/user_manual/dm00172179.pdf#page=22)。[Hobbywing 四合一 ESC 手冊](https://www.hobbywing.com/en/uploads/file/20221017/ee7f9ad4d9a5638302d01ae9357f496e.pdf) 僅作端子功能參考。
 
 ## 接收器與 MPU6050 接線圖
 
@@ -19,16 +78,16 @@ Keil 的 Communiocation 群組對應 App/Communiocation。remote.c 處理 UART �
 
 ## 選擇接收器
 
-在 Keil 開啟 BlueBird.uvprojx，從 File → Open 開啟 App/Communiocation/receiver_config.h。修改 `#define RECEIVER_TYPE RX_NRF24` 最後一個值，存檔後 Rebuild。一次使用一種接收器。Keil 產物是 MDK-ARM/Objects/BlueBird.hex。ReceiverHex 資料夾內為此次預先編譯的四個版本，日後自行建置不會更新該資料夾。
+在 Keil 開啟 BlueBird.uvprojx，從 File → Open 開啟 App/Communiocation/receiver_config.h。修改 `#define RECEIVER_TYPE RX_ELRS_CRSF` 最後一個值，存檔後 Rebuild。一次使用一種接收器。Keil 產物是 MDK-ARM/Objects/BlueBird.hex。自行建置不會更新 ReceiverHex 內的預編譯版本。
 
 | 設定 | 接收器訊號 | MPU6050 SCL / SDA | 預編譯檔 |
 |---|---|---|---|
-| RX_NRF24（預設） | 原 nRF24L01+ 軟體 SPI | PB6 / PB7 | BlueBird_NRF24.hex |
-| RX_ELRS_CRSF | ELRS 接收器 TX，CRSF 420000 8N1 | PE10 / PE12 | BlueBird_ELRS_CRSF.hex |
-| RX_FRSKY_SBUS | FrSky SBUS OUT，反相 100000 8E2 | PE10 / PE12 | BlueBird_FrSky_SBUS.hex |
-| RX_FLYSKY_IBUS | FlySky iBUS SERVO，115200 8N1 | PE10 / PE12 | BlueBird_FlySky_iBUS.hex |
+| RX_NRF24 | 原 nRF24L01+ 軟體 SPI | PB6 / PB7 | BlueBird_NRF24.hex |
+| RX_ELRS_CRSF | ELRS 接收器 TX，CRSF 420000 8N1 | PE15 / PE12 | BlueBird_ELRS_CRSF.hex |
+| RX_FRSKY_SBUS | FrSky SBUS OUT，反相 100000 8E2 | PE15 / PE12 | BlueBird_FrSky_SBUS.hex |
+| RX_FLYSKY_IBUS | FlySky iBUS SERVO，115200 8N1 | PE15 / PE12 | BlueBird_FlySky_iBUS.hex |
 
-切換到任一串口版本前，先斷電，拆除 nRF24L01+，把 MPU6050 的 SCL 移到 P2-14、SDA 移到 P2-15，兩線均上拉至 3.3 V。接收器的訊號線接 PB7（P1-16，USART1_RX），並與開發板共地。供電依接收器型號確認，使用 3.3 V 邏輯訊號，必要時先轉換電平。若 SBUS 已解除反相，將 SBUS_INVERTED 改為 0 後重建。不要接到 S.Port 或 iBUS 感測器埠。
+切換到任一串口版本前，先斷電，拆除 nRF24L01+，把 MPU6050 的 SCL 移到 PE15、SDA 移到 PE12，兩線均上拉至 3.3 V。接收器的訊號線接 PB7（USART1_RX），並與開發板共地。供電依接收器型號確認，使用 3.3 V 邏輯訊號，必要時先轉換電平。若 SBUS 已解除反相，將 SBUS_INVERTED 改為 0 後重建。不要接到 S.Port 或 iBUS 感測器埠。
 
 遙控器需與其接收器使用相容的無線協定並完成對頻。本程式只接收通道，沒有 CRSF 遙測回傳、F.Port 或 FBUS。串口版本不檢查 nRF24，未收到有效封包時 LCD 顯示 NO RC。以下原版 nRF24 的模組檢查與接線說明只適用於 RX_NRF24。
 
@@ -38,11 +97,11 @@ Keil 的 Communiocation 群組對應 App/Communiocation。remote.c 處理 UART �
 
 超過 100 ms 未收到有效通道、SBUS 報告 failsafe、CRSF 回報上行品質為零或 UART 出錯會上鎖。SBUS 單次丟幀不更新時間。若接收器失聯後仍持續送出最後一組通道，單靠串口無法判別失聯。請設定接收器失聯時停送訊號，或輸出最低油門與 CH5 低位。分別測試關閉遙控器及拔除訊號線，確認上鎖且恢復連線不會自行解鎖。
 
-四份 HEX 均為 ENABLE_MOTORS=0 的台架版，尚未實板驗證，不提供無刷電變控制。
+ReceiverHex 的四份 HEX 已更新為本次 MB1184C 腳位，均為無刷 PWM 模式、ENABLE_MOTORS=0。修改設定後請重新建置並使用 MDK-ARM/Objects/BlueBird.hex。
 
 ## 先測板子
 
-先移除螺旋槳，斷開馬達電源。預設 App/board.h 的 ENABLE_MOTORS 為 0，控制器仍計算四路數值，計時器不輸出驅動脈波。GPIO 僅供邏輯訊號，不能直接接馬達。重置與除錯期間須由外部驅動器保持關閉。
+先移除螺旋槳，斷開馬達電源。預設 App/Motor/motor_config.h 的 ENABLE_MOTORS 為 0，控制器仍計算四路數值，計時器不輸出驅動脈波。GPIO 僅供邏輯訊號，不能直接接馬達。重置與除錯期間須由外部驅動器保持關閉。
 
 1. 使用板上 ST-LINK 的 USB 接口。若要自行燒錄，請先保留板上原韌體，再以 STM32CubeProgrammer 選 ST-LINK / SWD，載入 build/BlueBird.hex，寫入並驗證。BIN 起始位址為 0x08000000。
 2. 開啟 ST-LINK 虛擬 COM，設 500000 baud、8N1、無流控。若無資料，核對 UM1879 的 SB13、SB16 是否連至 PD5、PD6。
@@ -65,28 +124,25 @@ Keil 的 Communiocation 群組對應 App/Communiocation。remote.c 處理 UART �
 | LOST | 曾收到有效遙控封包，目前控制器已清除連線有效旗標 |
 | MPUERR / RF ERR | 感測器或無線模組異常。兩者都失敗時每秒交替顯示 |
 
-顯示程式在 App/lcd_status.c。主迴圈每 50 ms 檢查狀態，只在文字變動時更新。預設 ENABLE_MOTORS 為 0，正常情況不會進入 ARMED 或 FLY。若只接 USB，預期會先看到 BOOT，再交替顯示兩種錯誤。LCD 狀態尚未實板驗證。
+顯示程式在 App/lcd_status.c。主迴圈每 50 ms 檢查狀態，只在文字變動時更新。預設 ENABLE_MOTORS 為 0，正常情況不會進入 ARMED 或 FLY。預設 ELRS 模式只接 USB 且未接 MPU6050 時，預期會先看到 BOOT 再顯示 MPUERR。LCD 狀態尚未實板驗證。
 
-## 排針與功能（預設 RX_NRF24）
+## nRF24 模式與其他板載介面
 
-| 功能 | 腳位 | MB1184 |
-|---|---|---|
-| 3.3 V / GND | 共地，模組邏輯用 3.3 V | P1-1 / P1-2 |
-| MPU6050 SCL / SDA | PB6 / PB7 | P1-15 / P1-16 |
-| nRF24L01+ SCK / MISO / MOSI | PE10 / PE12 / PE15 | P2-14 / P2-15 / P2-18 |
-| nRF24L01+ CE / CSN | PD0 / PH1 | P1-17 / P2-10 |
-| PWM0 / PWM1 / PWM2 | PE11 / PE13 / PE14，TIM1 CH2/3/4 | P2-13 / P2-16 / P2-17 |
-| PWM3 | PB3，TIM2 CH2 | P1-7，請勿啟用 SWO |
-| ANO TX / RX | PD5 / PD6，USART2 | 板上 ST-LINK VCP |
-| 紅燈 / 綠燈 | PB2 / PE8 | 板載 LED |
+| 功能 | 板面白字 |
+|---|---|
+| MPU6050 SCL / SDA（僅 nRF24 模式） | PB6 / PB7 |
+| nRF24L01+ SCK / MISO / MOSI | PH0 / PE12 / PE15 |
+| nRF24L01+ CE / CSN | PD0 / PH1 |
+| ANO TX / RX | PD5 / PD6，板上 ST-LINK VCP |
+| 紅燈 / 綠燈 | PB2 / PE8 |
 
-MPU6050 使用 7 位址 0x68，AD0 接低。SCL、SDA 需上拉至 3.3 V。無線採軟體 SPI，IRQ 不接，輪詢狀態。沿用通道 0 及原始位址，需支援動態封包與 ACK payload。PH1 當作 GPIO，若有加裝 X2 或改過 SB21、SB22，請先核對接線。避開搖桿 PA0～PA3、PA5 以及 LCD 的共享腳位。板載慣性感測器未代替 MPU6050。
+MPU6050 使用 7 位址 0x68，AD0 接低。SCL、SDA 需上拉至 3.3 V。無線採軟體 SPI，IRQ 不接，輪詢狀態。沿用通道 0 及原始位址，需支援動態封包與 ACK payload。PH0、PH1 當作 GPIO，若有加裝 X2 或改過 SB18、SB21、SB22，請先核對接線。避開搖桿 PA0～PA3、PA5 以及 LCD 的共享腳位。板載慣性感測器未代替 MPU6050。
 
 ## 從原始碼建置
 
 在此資料夾執行 build.cmd 或 python build.py。需要 Python 3 及 ARM GNU Toolchain。腳本自動尋找 C:/ST 下的 STM32CubeIDE 工具鏈，亦可使用 PATH。Makefile 可供既有 Makefile 專案使用。未產生 CubeMX .ioc。App/board.c 包含 main、時鐘、GPIO、通訊、計時器與中斷。CMSIS、啟動碼與連結腳本取自 STM32CubeL4 V1.18.0。
 
-時鐘採 HSI16 / 2 × 18 / 2 = 72 MHz，APB1/2 均不分頻，PSC=3、ARR=999 對應 18 kHz。SysTick 為 1 ms，排程基準 2 ms。四路 PWM 分屬兩個計時器，未鎖相。未收到有效無線遙控封包超過 100 ms 或主控制迴圈停頓超過 10 ms 會要求關閉輸出並上鎖。此為台架保護設定，實際延遲尚未量測。原始 PID 未針對新機體調校。
+時鐘採 HSI16 / 2 × 18 / 2 = 72 MHz，APB1/2 均不分頻，馬達計時器設定請見上方表格。SysTick 為 1 ms，排程基準 2 ms。四路 PWM 分屬兩個計時器，未鎖相。未收到有效無線遙控封包超過 100 ms 或主控制迴圈停頓超過 10 ms 會要求關閉輸出並上鎖。此為台架保護設定，實際延遲尚未量測。原始 PID 未針對新機體調校。
 
 只移植原本啟用的四軸主路徑。未接入額外 Wi-Fi 串口、光流、氣壓計、電池分壓。電池電壓欄位固定為 0，不可當作電量依據。濾波陣列長度、中值索引、未初始化變數與封包長度檢查已修正。未做實機燒錄。
 

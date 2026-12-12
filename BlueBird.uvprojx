@@ -339,7 +339,7 @@
               <MiscControls>-fno-strict-aliasing</MiscControls>
               <Define>STM32L476xx</Define>
               <Undefine></Undefine>
-              <IncludePath>.\App;.\App\Communiocation;.\CMSIS;.\MDK-ARM</IncludePath>
+              <IncludePath>.\App;.\App\Motor;.\App\Communiocation;.\CMSIS;.\MDK-ARM</IncludePath>
             </VariousControls>
           </Cads>
           <Aads>
@@ -662,6 +662,46 @@
               <FileName>system_stm32l4xx.c</FileName>
               <FileType>1</FileType>
               <FilePath>.\CMSIS\system_stm32l4xx.c</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>Motor</GroupName>
+          <Files>
+            <File>
+              <FileName>motor_config.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\App\Motor\motor_config.h</FilePath>
+            </File>
+            <File>
+              <FileName>motor.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\App\Motor\motor.c</FilePath>
+            </File>
+            <File>
+              <FileName>motor.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\App\Motor\motor.h</FilePath>
+            </File>
+            <File>
+              <FileName>brushed.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\App\Motor\brushed.c</FilePath>
+            </File>
+            <File>
+              <FileName>brushed.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\App\Motor\brushed.h</FilePath>
+            </File>
+            <File>
+              <FileName>brushless.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\App\Motor\brushless.c</FilePath>
+            </File>
+            <File>
+              <FileName>brushless.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\App\Motor\brushless.h</FilePath>
             </File>
           </Files>
         </Group>

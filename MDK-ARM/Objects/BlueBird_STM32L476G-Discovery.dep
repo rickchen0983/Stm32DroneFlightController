@@ -1,8 +1,8 @@
 Dependencies for Project 'BlueBird', Target 'STM32L476G-Discovery': (DO NOT MODIFY !)
 CompilerVersion: 6160000::V6.16::ARMCLANG
-F (.\App\board.c)(0x6B1D45A3)(-xc -std=c99 --target=arm-arm-none-eabi -mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mfloat-abi=hard -c-fno-rtti -funsigned-char -fshort-enums -fshort-wchar-D__EVAL -D__MICROLIB -gdwarf-3 -Oz -ffunction-sections -Wno-packed -Wno-missing-variable-declarations -Wno-missing-prototypes -Wno-missing-noreturn -Wno-sign-conversion -Wno-nonportable-include-path -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -I ./App -I ./App/Communiocation -I ./CMSIS -I ./MDK-ARM -fno-strict-aliasing-IC:/Users/r2606/AppData/Local/Arm/Packs/Keil/STM32L4xx_DFP/2.5.0/Drivers/CMSIS/Device/ST/STM32L4xx/Include-D__UVISION_VERSION="534" -DSTM32L476xx -DSTM32L476xx-o mdk-arm/objects/board.o -MD)
+F (.\App\board.c)(0x6B1D5852)(-xc -std=c99 --target=arm-arm-none-eabi -mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mfloat-abi=hard -c-fno-rtti -funsigned-char -fshort-enums -fshort-wchar-D__EVAL -D__MICROLIB -gdwarf-3 -Oz -ffunction-sections -Wno-packed -Wno-missing-variable-declarations -Wno-missing-prototypes -Wno-missing-noreturn -Wno-sign-conversion -Wno-nonportable-include-path -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -I ./App -I ./App/Motor -I ./App/Communiocation -I ./CMSIS -I ./MDK-ARM -fno-strict-aliasing-IC:/Users/r2606/AppData/Local/Arm/Packs/Keil/STM32L4xx_DFP/2.5.0/Drivers/CMSIS/Device/ST/STM32L4xx/Include-D__UVISION_VERSION="534" -DSTM32L476xx -DSTM32L476xx-o mdk-arm/objects/board.o -MD)
 I (App\ALL_DEFINE.h)(0x6B1D37DD)
-I (App\board.h)(0x6B1D45A3)
+I (App\board.h)(0x6B1D53DA)
 I (CMSIS\stm32l4xx.h)(0x6B1D37E0)
 I (CMSIS\stm32l476xx.h)(0x6B1D37E0)
 I (CMSIS\core_cm4.h)(0x6B1D37DF)
@@ -15,7 +15,9 @@ I (C:\Keil_v5\ARM\ARMCLANG\include\arm_acle.h)(0x6035A4A4)
 I (CMSIS\mpu_armv7.h)(0x6B1D37DF)
 I (CMSIS\system_stm32l4xx.h)(0x6B1D37E0)
 I (C:\Keil_v5\ARM\ARMCLANG\include\stddef.h)(0x6035A4A8)
-I (App\Communiocation\receiver_config.h)(0x6B1D451B)
+I (App\Communiocation\receiver_config.h)(0x6B1D4D3A)
+I (App\Motor\motor.h)(0x6B1D53DA)
+I (App\Motor\motor_config.h)(0x6B1D53DA)
 I (App\ALL_DATA.h)(0x6B1D37DD)
 I (App\INIT.h)(0x6B1D3461)
 I (App\sys.h)(0x6B1D37DE)
@@ -30,17 +32,17 @@ I (App\mpu6050.h)(0x6B1D37DD)
 I (App\imu.h)(0x6B1D37DD)
 I (App\Communiocation\ANO_DT.h)(0x6B1D38C5)
 I (App\Communiocation\Remote.h)(0x6B1D45A3)
-I (App\control.h)(0x6B1D37DD)
+I (App\control.h)(0x6B1D51AB)
 I (App\pid.h)(0x6B1D37DD)
 I (C:\Keil_v5\ARM\ARMCLANG\include\stdbool.h)(0x6035A4A8)
 I (App\myMath.h)(0x6B1D37DD)
 I (App\Uart1.h)(0x6B1D38C5)
 I (App\lcd_status.h)(0x6B1D3AEA)
 I (App\scheduler.h)(0x6B1D38C5)
-F (.\App\lcd_status.c)(0x6B1D3AEA)(-xc -std=c99 --target=arm-arm-none-eabi -mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mfloat-abi=hard -c-fno-rtti -funsigned-char -fshort-enums -fshort-wchar-D__EVAL -D__MICROLIB -gdwarf-3 -Oz -ffunction-sections -Wno-packed -Wno-missing-variable-declarations -Wno-missing-prototypes -Wno-missing-noreturn -Wno-sign-conversion -Wno-nonportable-include-path -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -I ./App -I ./App/Communiocation -I ./CMSIS -I ./MDK-ARM -fno-strict-aliasing-IC:/Users/r2606/AppData/Local/Arm/Packs/Keil/STM32L4xx_DFP/2.5.0/Drivers/CMSIS/Device/ST/STM32L4xx/Include-D__UVISION_VERSION="534" -DSTM32L476xx -DSTM32L476xx-o mdk-arm/objects/lcd_status.o -MD)
+F (.\App\lcd_status.c)(0x6B1D3AEA)(-xc -std=c99 --target=arm-arm-none-eabi -mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mfloat-abi=hard -c-fno-rtti -funsigned-char -fshort-enums -fshort-wchar-D__EVAL -D__MICROLIB -gdwarf-3 -Oz -ffunction-sections -Wno-packed -Wno-missing-variable-declarations -Wno-missing-prototypes -Wno-missing-noreturn -Wno-sign-conversion -Wno-nonportable-include-path -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -I ./App -I ./App/Motor -I ./App/Communiocation -I ./CMSIS -I ./MDK-ARM -fno-strict-aliasing-IC:/Users/r2606/AppData/Local/Arm/Packs/Keil/STM32L4xx_DFP/2.5.0/Drivers/CMSIS/Device/ST/STM32L4xx/Include-D__UVISION_VERSION="534" -DSTM32L476xx -DSTM32L476xx-o mdk-arm/objects/lcd_status.o -MD)
 I (App\lcd_status.h)(0x6B1D3AEA)
 I (C:\Keil_v5\ARM\ARMCLANG\include\stdint.h)(0x6035A4A8)
-I (App\board.h)(0x6B1D45A3)
+I (App\board.h)(0x6B1D53DA)
 I (CMSIS\stm32l4xx.h)(0x6B1D37E0)
 I (CMSIS\stm32l476xx.h)(0x6B1D37E0)
 I (CMSIS\core_cm4.h)(0x6B1D37DF)
@@ -52,12 +54,14 @@ I (C:\Keil_v5\ARM\ARMCLANG\include\arm_acle.h)(0x6035A4A4)
 I (CMSIS\mpu_armv7.h)(0x6B1D37DF)
 I (CMSIS\system_stm32l4xx.h)(0x6B1D37E0)
 I (C:\Keil_v5\ARM\ARMCLANG\include\stddef.h)(0x6035A4A8)
-I (App\Communiocation\receiver_config.h)(0x6B1D451B)
-F (.\App\board.h)(0x6B1D45A3)()
+I (App\Communiocation\receiver_config.h)(0x6B1D4D3A)
+I (App\Motor\motor.h)(0x6B1D53DA)
+I (App\Motor\motor_config.h)(0x6B1D53DA)
+F (.\App\board.h)(0x6B1D53DA)()
 F (.\App\lcd_status.h)(0x6B1D3AEA)()
-F (.\App\INIT.c)(0x6B1D45A3)(-xc -std=c99 --target=arm-arm-none-eabi -mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mfloat-abi=hard -c-fno-rtti -funsigned-char -fshort-enums -fshort-wchar-D__EVAL -D__MICROLIB -gdwarf-3 -Oz -ffunction-sections -Wno-packed -Wno-missing-variable-declarations -Wno-missing-prototypes -Wno-missing-noreturn -Wno-sign-conversion -Wno-nonportable-include-path -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -I ./App -I ./App/Communiocation -I ./CMSIS -I ./MDK-ARM -fno-strict-aliasing-IC:/Users/r2606/AppData/Local/Arm/Packs/Keil/STM32L4xx_DFP/2.5.0/Drivers/CMSIS/Device/ST/STM32L4xx/Include-D__UVISION_VERSION="534" -DSTM32L476xx -DSTM32L476xx-o mdk-arm/objects/init.o -MD)
+F (.\App\INIT.c)(0x6B1D45A3)(-xc -std=c99 --target=arm-arm-none-eabi -mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mfloat-abi=hard -c-fno-rtti -funsigned-char -fshort-enums -fshort-wchar-D__EVAL -D__MICROLIB -gdwarf-3 -Oz -ffunction-sections -Wno-packed -Wno-missing-variable-declarations -Wno-missing-prototypes -Wno-missing-noreturn -Wno-sign-conversion -Wno-nonportable-include-path -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -I ./App -I ./App/Motor -I ./App/Communiocation -I ./CMSIS -I ./MDK-ARM -fno-strict-aliasing-IC:/Users/r2606/AppData/Local/Arm/Packs/Keil/STM32L4xx_DFP/2.5.0/Drivers/CMSIS/Device/ST/STM32L4xx/Include-D__UVISION_VERSION="534" -DSTM32L476xx -DSTM32L476xx-o mdk-arm/objects/init.o -MD)
 I (App\ALL_DEFINE.h)(0x6B1D37DD)
-I (App\board.h)(0x6B1D45A3)
+I (App\board.h)(0x6B1D53DA)
 I (CMSIS\stm32l4xx.h)(0x6B1D37E0)
 I (CMSIS\stm32l476xx.h)(0x6B1D37E0)
 I (CMSIS\core_cm4.h)(0x6B1D37DF)
@@ -70,7 +74,9 @@ I (C:\Keil_v5\ARM\ARMCLANG\include\arm_acle.h)(0x6035A4A4)
 I (CMSIS\mpu_armv7.h)(0x6B1D37DF)
 I (CMSIS\system_stm32l4xx.h)(0x6B1D37E0)
 I (C:\Keil_v5\ARM\ARMCLANG\include\stddef.h)(0x6035A4A8)
-I (App\Communiocation\receiver_config.h)(0x6B1D451B)
+I (App\Communiocation\receiver_config.h)(0x6B1D4D3A)
+I (App\Motor\motor.h)(0x6B1D53DA)
+I (App\Motor\motor_config.h)(0x6B1D53DA)
 I (App\ALL_DATA.h)(0x6B1D37DD)
 I (App\INIT.h)(0x6B1D3461)
 I (App\sys.h)(0x6B1D37DE)
@@ -85,16 +91,16 @@ I (App\mpu6050.h)(0x6B1D37DD)
 I (App\imu.h)(0x6B1D37DD)
 I (App\Communiocation\ANO_DT.h)(0x6B1D38C5)
 I (App\Communiocation\Remote.h)(0x6B1D45A3)
-I (App\control.h)(0x6B1D37DD)
+I (App\control.h)(0x6B1D51AB)
 I (App\pid.h)(0x6B1D37DD)
 I (C:\Keil_v5\ARM\ARMCLANG\include\stdbool.h)(0x6035A4A8)
 I (App\myMath.h)(0x6B1D37DD)
 I (App\Uart1.h)(0x6B1D38C5)
 I (App\lcd_status.h)(0x6B1D3AEA)
 I (App\Communiocation\ANO_Data_Transfer.h)(0x6B1D38C5)
-F (.\App\scheduler.c)(0x6B1D45A3)(-xc -std=c99 --target=arm-arm-none-eabi -mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mfloat-abi=hard -c-fno-rtti -funsigned-char -fshort-enums -fshort-wchar-D__EVAL -D__MICROLIB -gdwarf-3 -Oz -ffunction-sections -Wno-packed -Wno-missing-variable-declarations -Wno-missing-prototypes -Wno-missing-noreturn -Wno-sign-conversion -Wno-nonportable-include-path -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -I ./App -I ./App/Communiocation -I ./CMSIS -I ./MDK-ARM -fno-strict-aliasing-IC:/Users/r2606/AppData/Local/Arm/Packs/Keil/STM32L4xx_DFP/2.5.0/Drivers/CMSIS/Device/ST/STM32L4xx/Include-D__UVISION_VERSION="534" -DSTM32L476xx -DSTM32L476xx-o mdk-arm/objects/scheduler.o -MD)
+F (.\App\scheduler.c)(0x6B1D45A3)(-xc -std=c99 --target=arm-arm-none-eabi -mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mfloat-abi=hard -c-fno-rtti -funsigned-char -fshort-enums -fshort-wchar-D__EVAL -D__MICROLIB -gdwarf-3 -Oz -ffunction-sections -Wno-packed -Wno-missing-variable-declarations -Wno-missing-prototypes -Wno-missing-noreturn -Wno-sign-conversion -Wno-nonportable-include-path -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -I ./App -I ./App/Motor -I ./App/Communiocation -I ./CMSIS -I ./MDK-ARM -fno-strict-aliasing-IC:/Users/r2606/AppData/Local/Arm/Packs/Keil/STM32L4xx_DFP/2.5.0/Drivers/CMSIS/Device/ST/STM32L4xx/Include-D__UVISION_VERSION="534" -DSTM32L476xx -DSTM32L476xx-o mdk-arm/objects/scheduler.o -MD)
 I (App\ALL_DEFINE.h)(0x6B1D37DD)
-I (App\board.h)(0x6B1D45A3)
+I (App\board.h)(0x6B1D53DA)
 I (CMSIS\stm32l4xx.h)(0x6B1D37E0)
 I (CMSIS\stm32l476xx.h)(0x6B1D37E0)
 I (CMSIS\core_cm4.h)(0x6B1D37DF)
@@ -107,7 +113,9 @@ I (C:\Keil_v5\ARM\ARMCLANG\include\arm_acle.h)(0x6035A4A4)
 I (CMSIS\mpu_armv7.h)(0x6B1D37DF)
 I (CMSIS\system_stm32l4xx.h)(0x6B1D37E0)
 I (C:\Keil_v5\ARM\ARMCLANG\include\stddef.h)(0x6035A4A8)
-I (App\Communiocation\receiver_config.h)(0x6B1D451B)
+I (App\Communiocation\receiver_config.h)(0x6B1D4D3A)
+I (App\Motor\motor.h)(0x6B1D53DA)
+I (App\Motor\motor_config.h)(0x6B1D53DA)
 I (App\ALL_DATA.h)(0x6B1D37DD)
 I (App\INIT.h)(0x6B1D3461)
 I (App\sys.h)(0x6B1D37DE)
@@ -122,7 +130,7 @@ I (App\mpu6050.h)(0x6B1D37DD)
 I (App\imu.h)(0x6B1D37DD)
 I (App\Communiocation\ANO_DT.h)(0x6B1D38C5)
 I (App\Communiocation\Remote.h)(0x6B1D45A3)
-I (App\control.h)(0x6B1D37DD)
+I (App\control.h)(0x6B1D51AB)
 I (App\pid.h)(0x6B1D37DD)
 I (C:\Keil_v5\ARM\ARMCLANG\include\stdbool.h)(0x6035A4A8)
 I (App\myMath.h)(0x6B1D37DD)
@@ -130,8 +138,8 @@ I (App\Uart1.h)(0x6B1D38C5)
 I (App\scheduler.h)(0x6B1D38C5)
 I (App\Communiocation\ANO_Data_Transfer.h)(0x6B1D38C5)
 I (App\Communiocation\WIFI_UFO.h)(0x6B1D38C5)
-F (.\App\LED.c)(0x6B1D38C5)(-xc -std=c99 --target=arm-arm-none-eabi -mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mfloat-abi=hard -c-fno-rtti -funsigned-char -fshort-enums -fshort-wchar-D__EVAL -D__MICROLIB -gdwarf-3 -Oz -ffunction-sections -Wno-packed -Wno-missing-variable-declarations -Wno-missing-prototypes -Wno-missing-noreturn -Wno-sign-conversion -Wno-nonportable-include-path -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -I ./App -I ./App/Communiocation -I ./CMSIS -I ./MDK-ARM -fno-strict-aliasing-IC:/Users/r2606/AppData/Local/Arm/Packs/Keil/STM32L4xx_DFP/2.5.0/Drivers/CMSIS/Device/ST/STM32L4xx/Include-D__UVISION_VERSION="534" -DSTM32L476xx -DSTM32L476xx-o mdk-arm/objects/led.o -MD)
-I (App\board.h)(0x6B1D45A3)
+F (.\App\LED.c)(0x6B1D38C5)(-xc -std=c99 --target=arm-arm-none-eabi -mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mfloat-abi=hard -c-fno-rtti -funsigned-char -fshort-enums -fshort-wchar-D__EVAL -D__MICROLIB -gdwarf-3 -Oz -ffunction-sections -Wno-packed -Wno-missing-variable-declarations -Wno-missing-prototypes -Wno-missing-noreturn -Wno-sign-conversion -Wno-nonportable-include-path -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -I ./App -I ./App/Motor -I ./App/Communiocation -I ./CMSIS -I ./MDK-ARM -fno-strict-aliasing-IC:/Users/r2606/AppData/Local/Arm/Packs/Keil/STM32L4xx_DFP/2.5.0/Drivers/CMSIS/Device/ST/STM32L4xx/Include-D__UVISION_VERSION="534" -DSTM32L476xx -DSTM32L476xx-o mdk-arm/objects/led.o -MD)
+I (App\board.h)(0x6B1D53DA)
 I (CMSIS\stm32l4xx.h)(0x6B1D37E0)
 I (CMSIS\stm32l476xx.h)(0x6B1D37E0)
 I (CMSIS\core_cm4.h)(0x6B1D37DF)
@@ -144,7 +152,9 @@ I (C:\Keil_v5\ARM\ARMCLANG\include\arm_acle.h)(0x6035A4A4)
 I (CMSIS\mpu_armv7.h)(0x6B1D37DF)
 I (CMSIS\system_stm32l4xx.h)(0x6B1D37E0)
 I (C:\Keil_v5\ARM\ARMCLANG\include\stddef.h)(0x6035A4A8)
-I (App\Communiocation\receiver_config.h)(0x6B1D451B)
+I (App\Communiocation\receiver_config.h)(0x6B1D4D3A)
+I (App\Motor\motor.h)(0x6B1D53DA)
+I (App\Motor\motor_config.h)(0x6B1D53DA)
 I (App\LED.h)(0x6B1D38C5)
 I (App\sys.h)(0x6B1D37DE)
 I (App\delay.h)(0x6B1D37DD)
@@ -160,14 +170,14 @@ I (App\mpu6050.h)(0x6B1D37DD)
 I (App\imu.h)(0x6B1D37DD)
 I (App\Communiocation\ANO_DT.h)(0x6B1D38C5)
 I (App\Communiocation\Remote.h)(0x6B1D45A3)
-I (App\control.h)(0x6B1D37DD)
+I (App\control.h)(0x6B1D51AB)
 I (App\pid.h)(0x6B1D37DD)
 I (C:\Keil_v5\ARM\ARMCLANG\include\stdbool.h)(0x6035A4A8)
 I (App\myMath.h)(0x6B1D37DD)
 I (App\Uart1.h)(0x6B1D38C5)
-F (.\App\control.c)(0x6B1D37DD)(-xc -std=c99 --target=arm-arm-none-eabi -mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mfloat-abi=hard -c-fno-rtti -funsigned-char -fshort-enums -fshort-wchar-D__EVAL -D__MICROLIB -gdwarf-3 -Oz -ffunction-sections -Wno-packed -Wno-missing-variable-declarations -Wno-missing-prototypes -Wno-missing-noreturn -Wno-sign-conversion -Wno-nonportable-include-path -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -I ./App -I ./App/Communiocation -I ./CMSIS -I ./MDK-ARM -fno-strict-aliasing-IC:/Users/r2606/AppData/Local/Arm/Packs/Keil/STM32L4xx_DFP/2.5.0/Drivers/CMSIS/Device/ST/STM32L4xx/Include-D__UVISION_VERSION="534" -DSTM32L476xx -DSTM32L476xx-o mdk-arm/objects/control.o -MD)
+F (.\App\control.c)(0x6B1D51AB)(-xc -std=c99 --target=arm-arm-none-eabi -mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mfloat-abi=hard -c-fno-rtti -funsigned-char -fshort-enums -fshort-wchar-D__EVAL -D__MICROLIB -gdwarf-3 -Oz -ffunction-sections -Wno-packed -Wno-missing-variable-declarations -Wno-missing-prototypes -Wno-missing-noreturn -Wno-sign-conversion -Wno-nonportable-include-path -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -I ./App -I ./App/Motor -I ./App/Communiocation -I ./CMSIS -I ./MDK-ARM -fno-strict-aliasing-IC:/Users/r2606/AppData/Local/Arm/Packs/Keil/STM32L4xx_DFP/2.5.0/Drivers/CMSIS/Device/ST/STM32L4xx/Include-D__UVISION_VERSION="534" -DSTM32L476xx -DSTM32L476xx-o mdk-arm/objects/control.o -MD)
 I (App\ALL_DATA.h)(0x6B1D37DD)
-I (App\board.h)(0x6B1D45A3)
+I (App\board.h)(0x6B1D53DA)
 I (CMSIS\stm32l4xx.h)(0x6B1D37E0)
 I (CMSIS\stm32l476xx.h)(0x6B1D37E0)
 I (CMSIS\core_cm4.h)(0x6B1D37DF)
@@ -180,7 +190,9 @@ I (C:\Keil_v5\ARM\ARMCLANG\include\arm_acle.h)(0x6035A4A4)
 I (CMSIS\mpu_armv7.h)(0x6B1D37DF)
 I (CMSIS\system_stm32l4xx.h)(0x6B1D37E0)
 I (C:\Keil_v5\ARM\ARMCLANG\include\stddef.h)(0x6035A4A8)
-I (App\Communiocation\receiver_config.h)(0x6B1D451B)
+I (App\Communiocation\receiver_config.h)(0x6B1D4D3A)
+I (App\Motor\motor.h)(0x6B1D53DA)
+I (App\Motor\motor_config.h)(0x6B1D53DA)
 I (App\ALL_DEFINE.h)(0x6B1D37DD)
 I (App\INIT.h)(0x6B1D3461)
 I (App\sys.h)(0x6B1D37DE)
@@ -195,15 +207,15 @@ I (App\mpu6050.h)(0x6B1D37DD)
 I (App\imu.h)(0x6B1D37DD)
 I (App\Communiocation\ANO_DT.h)(0x6B1D38C5)
 I (App\Communiocation\Remote.h)(0x6B1D45A3)
-I (App\control.h)(0x6B1D37DD)
+I (App\control.h)(0x6B1D51AB)
 I (App\pid.h)(0x6B1D37DD)
 I (C:\Keil_v5\ARM\ARMCLANG\include\stdbool.h)(0x6035A4A8)
 I (App\myMath.h)(0x6B1D37DD)
 I (App\Uart1.h)(0x6B1D38C5)
-F (.\App\pid.c)(0x6B1D37DD)(-xc -std=c99 --target=arm-arm-none-eabi -mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mfloat-abi=hard -c-fno-rtti -funsigned-char -fshort-enums -fshort-wchar-D__EVAL -D__MICROLIB -gdwarf-3 -Oz -ffunction-sections -Wno-packed -Wno-missing-variable-declarations -Wno-missing-prototypes -Wno-missing-noreturn -Wno-sign-conversion -Wno-nonportable-include-path -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -I ./App -I ./App/Communiocation -I ./CMSIS -I ./MDK-ARM -fno-strict-aliasing-IC:/Users/r2606/AppData/Local/Arm/Packs/Keil/STM32L4xx_DFP/2.5.0/Drivers/CMSIS/Device/ST/STM32L4xx/Include-D__UVISION_VERSION="534" -DSTM32L476xx -DSTM32L476xx-o mdk-arm/objects/pid.o -MD)
+F (.\App\pid.c)(0x6B1D37DD)(-xc -std=c99 --target=arm-arm-none-eabi -mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mfloat-abi=hard -c-fno-rtti -funsigned-char -fshort-enums -fshort-wchar-D__EVAL -D__MICROLIB -gdwarf-3 -Oz -ffunction-sections -Wno-packed -Wno-missing-variable-declarations -Wno-missing-prototypes -Wno-missing-noreturn -Wno-sign-conversion -Wno-nonportable-include-path -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -I ./App -I ./App/Motor -I ./App/Communiocation -I ./CMSIS -I ./MDK-ARM -fno-strict-aliasing-IC:/Users/r2606/AppData/Local/Arm/Packs/Keil/STM32L4xx_DFP/2.5.0/Drivers/CMSIS/Device/ST/STM32L4xx/Include-D__UVISION_VERSION="534" -DSTM32L476xx -DSTM32L476xx-o mdk-arm/objects/pid.o -MD)
 I (App\pid.h)(0x6B1D37DD)
 I (App\ALL_DATA.h)(0x6B1D37DD)
-I (App\board.h)(0x6B1D45A3)
+I (App\board.h)(0x6B1D53DA)
 I (CMSIS\stm32l4xx.h)(0x6B1D37E0)
 I (CMSIS\stm32l476xx.h)(0x6B1D37E0)
 I (CMSIS\core_cm4.h)(0x6B1D37DF)
@@ -216,13 +228,15 @@ I (C:\Keil_v5\ARM\ARMCLANG\include\arm_acle.h)(0x6035A4A4)
 I (CMSIS\mpu_armv7.h)(0x6B1D37DF)
 I (CMSIS\system_stm32l4xx.h)(0x6B1D37E0)
 I (C:\Keil_v5\ARM\ARMCLANG\include\stddef.h)(0x6035A4A8)
-I (App\Communiocation\receiver_config.h)(0x6B1D451B)
+I (App\Communiocation\receiver_config.h)(0x6B1D4D3A)
+I (App\Motor\motor.h)(0x6B1D53DA)
+I (App\Motor\motor_config.h)(0x6B1D53DA)
 I (C:\Keil_v5\ARM\ARMCLANG\include\stdbool.h)(0x6035A4A8)
 I (App\myMath.h)(0x6B1D37DD)
-F (.\App\imu.c)(0x6B1D37DD)(-xc -std=c99 --target=arm-arm-none-eabi -mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mfloat-abi=hard -c-fno-rtti -funsigned-char -fshort-enums -fshort-wchar-D__EVAL -D__MICROLIB -gdwarf-3 -Oz -ffunction-sections -Wno-packed -Wno-missing-variable-declarations -Wno-missing-prototypes -Wno-missing-noreturn -Wno-sign-conversion -Wno-nonportable-include-path -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -I ./App -I ./App/Communiocation -I ./CMSIS -I ./MDK-ARM -fno-strict-aliasing-IC:/Users/r2606/AppData/Local/Arm/Packs/Keil/STM32L4xx_DFP/2.5.0/Drivers/CMSIS/Device/ST/STM32L4xx/Include-D__UVISION_VERSION="534" -DSTM32L476xx -DSTM32L476xx-o mdk-arm/objects/imu.o -MD)
+F (.\App\imu.c)(0x6B1D37DD)(-xc -std=c99 --target=arm-arm-none-eabi -mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mfloat-abi=hard -c-fno-rtti -funsigned-char -fshort-enums -fshort-wchar-D__EVAL -D__MICROLIB -gdwarf-3 -Oz -ffunction-sections -Wno-packed -Wno-missing-variable-declarations -Wno-missing-prototypes -Wno-missing-noreturn -Wno-sign-conversion -Wno-nonportable-include-path -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -I ./App -I ./App/Motor -I ./App/Communiocation -I ./CMSIS -I ./MDK-ARM -fno-strict-aliasing-IC:/Users/r2606/AppData/Local/Arm/Packs/Keil/STM32L4xx_DFP/2.5.0/Drivers/CMSIS/Device/ST/STM32L4xx/Include-D__UVISION_VERSION="534" -DSTM32L476xx -DSTM32L476xx-o mdk-arm/objects/imu.o -MD)
 I (App\imu.h)(0x6B1D37DD)
 I (App\ALL_DATA.h)(0x6B1D37DD)
-I (App\board.h)(0x6B1D45A3)
+I (App\board.h)(0x6B1D53DA)
 I (CMSIS\stm32l4xx.h)(0x6B1D37E0)
 I (CMSIS\stm32l476xx.h)(0x6B1D37E0)
 I (CMSIS\core_cm4.h)(0x6B1D37DF)
@@ -235,15 +249,17 @@ I (C:\Keil_v5\ARM\ARMCLANG\include\arm_acle.h)(0x6035A4A4)
 I (CMSIS\mpu_armv7.h)(0x6B1D37DF)
 I (CMSIS\system_stm32l4xx.h)(0x6B1D37E0)
 I (C:\Keil_v5\ARM\ARMCLANG\include\stddef.h)(0x6035A4A8)
-I (App\Communiocation\receiver_config.h)(0x6B1D451B)
+I (App\Communiocation\receiver_config.h)(0x6B1D4D3A)
+I (App\Motor\motor.h)(0x6B1D53DA)
+I (App\Motor\motor_config.h)(0x6B1D53DA)
 I (App\myMath.h)(0x6B1D37DD)
 I (C:\Keil_v5\ARM\ARMCLANG\include\math.h)(0x6035A4A8)
-F (.\App\kalman.c)(0x6B1D37DD)(-xc -std=c99 --target=arm-arm-none-eabi -mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mfloat-abi=hard -c-fno-rtti -funsigned-char -fshort-enums -fshort-wchar-D__EVAL -D__MICROLIB -gdwarf-3 -Oz -ffunction-sections -Wno-packed -Wno-missing-variable-declarations -Wno-missing-prototypes -Wno-missing-noreturn -Wno-sign-conversion -Wno-nonportable-include-path -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -I ./App -I ./App/Communiocation -I ./CMSIS -I ./MDK-ARM -fno-strict-aliasing-IC:/Users/r2606/AppData/Local/Arm/Packs/Keil/STM32L4xx_DFP/2.5.0/Drivers/CMSIS/Device/ST/STM32L4xx/Include-D__UVISION_VERSION="534" -DSTM32L476xx -DSTM32L476xx-o mdk-arm/objects/kalman.o -MD)
+F (.\App\kalman.c)(0x6B1D37DD)(-xc -std=c99 --target=arm-arm-none-eabi -mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mfloat-abi=hard -c-fno-rtti -funsigned-char -fshort-enums -fshort-wchar-D__EVAL -D__MICROLIB -gdwarf-3 -Oz -ffunction-sections -Wno-packed -Wno-missing-variable-declarations -Wno-missing-prototypes -Wno-missing-noreturn -Wno-sign-conversion -Wno-nonportable-include-path -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -I ./App -I ./App/Motor -I ./App/Communiocation -I ./CMSIS -I ./MDK-ARM -fno-strict-aliasing-IC:/Users/r2606/AppData/Local/Arm/Packs/Keil/STM32L4xx_DFP/2.5.0/Drivers/CMSIS/Device/ST/STM32L4xx/Include-D__UVISION_VERSION="534" -DSTM32L476xx -DSTM32L476xx-o mdk-arm/objects/kalman.o -MD)
 I (App\kalman.h)(0x6B1D37DD)
 I (C:\Keil_v5\ARM\ARMCLANG\include\math.h)(0x6035A4A8)
 I (App\sys.h)(0x6B1D37DE)
 I (App\delay.h)(0x6B1D37DD)
-I (App\board.h)(0x6B1D45A3)
+I (App\board.h)(0x6B1D53DA)
 I (CMSIS\stm32l4xx.h)(0x6B1D37E0)
 I (CMSIS\stm32l476xx.h)(0x6B1D37E0)
 I (CMSIS\core_cm4.h)(0x6B1D37DF)
@@ -256,7 +272,9 @@ I (C:\Keil_v5\ARM\ARMCLANG\include\arm_acle.h)(0x6035A4A4)
 I (CMSIS\mpu_armv7.h)(0x6B1D37DF)
 I (CMSIS\system_stm32l4xx.h)(0x6B1D37E0)
 I (C:\Keil_v5\ARM\ARMCLANG\include\stddef.h)(0x6035A4A8)
-I (App\Communiocation\receiver_config.h)(0x6B1D451B)
+I (App\Communiocation\receiver_config.h)(0x6B1D4D3A)
+I (App\Motor\motor.h)(0x6B1D53DA)
+I (App\Motor\motor_config.h)(0x6B1D53DA)
 I (App\ALL_DATA.h)(0x6B1D37DD)
 I (App\ALL_DEFINE.h)(0x6B1D37DD)
 I (App\INIT.h)(0x6B1D3461)
@@ -270,16 +288,16 @@ I (App\mpu6050.h)(0x6B1D37DD)
 I (App\imu.h)(0x6B1D37DD)
 I (App\Communiocation\ANO_DT.h)(0x6B1D38C5)
 I (App\Communiocation\Remote.h)(0x6B1D45A3)
-I (App\control.h)(0x6B1D37DD)
+I (App\control.h)(0x6B1D51AB)
 I (App\pid.h)(0x6B1D37DD)
 I (C:\Keil_v5\ARM\ARMCLANG\include\stdbool.h)(0x6035A4A8)
 I (App\myMath.h)(0x6B1D37DD)
 I (App\Uart1.h)(0x6B1D38C5)
-F (.\App\filter.c)(0x6B1D38C5)(-xc -std=c99 --target=arm-arm-none-eabi -mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mfloat-abi=hard -c-fno-rtti -funsigned-char -fshort-enums -fshort-wchar-D__EVAL -D__MICROLIB -gdwarf-3 -Oz -ffunction-sections -Wno-packed -Wno-missing-variable-declarations -Wno-missing-prototypes -Wno-missing-noreturn -Wno-sign-conversion -Wno-nonportable-include-path -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -I ./App -I ./App/Communiocation -I ./CMSIS -I ./MDK-ARM -fno-strict-aliasing-IC:/Users/r2606/AppData/Local/Arm/Packs/Keil/STM32L4xx_DFP/2.5.0/Drivers/CMSIS/Device/ST/STM32L4xx/Include-D__UVISION_VERSION="534" -DSTM32L476xx -DSTM32L476xx-o mdk-arm/objects/filter.o -MD)
+F (.\App\filter.c)(0x6B1D38C5)(-xc -std=c99 --target=arm-arm-none-eabi -mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mfloat-abi=hard -c-fno-rtti -funsigned-char -fshort-enums -fshort-wchar-D__EVAL -D__MICROLIB -gdwarf-3 -Oz -ffunction-sections -Wno-packed -Wno-missing-variable-declarations -Wno-missing-prototypes -Wno-missing-noreturn -Wno-sign-conversion -Wno-nonportable-include-path -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -I ./App -I ./App/Motor -I ./App/Communiocation -I ./CMSIS -I ./MDK-ARM -fno-strict-aliasing-IC:/Users/r2606/AppData/Local/Arm/Packs/Keil/STM32L4xx_DFP/2.5.0/Drivers/CMSIS/Device/ST/STM32L4xx/Include-D__UVISION_VERSION="534" -DSTM32L476xx -DSTM32L476xx-o mdk-arm/objects/filter.o -MD)
 I (C:\Keil_v5\ARM\ARMCLANG\include\string.h)(0x6035A4A8)
 I (App\filter.h)(0x6B1D38C5)
 I (App\ALL_DEFINE.h)(0x6B1D37DD)
-I (App\board.h)(0x6B1D45A3)
+I (App\board.h)(0x6B1D53DA)
 I (CMSIS\stm32l4xx.h)(0x6B1D37E0)
 I (CMSIS\stm32l476xx.h)(0x6B1D37E0)
 I (CMSIS\core_cm4.h)(0x6B1D37DF)
@@ -292,7 +310,9 @@ I (C:\Keil_v5\ARM\ARMCLANG\include\arm_acle.h)(0x6035A4A4)
 I (CMSIS\mpu_armv7.h)(0x6B1D37DF)
 I (CMSIS\system_stm32l4xx.h)(0x6B1D37E0)
 I (C:\Keil_v5\ARM\ARMCLANG\include\stddef.h)(0x6035A4A8)
-I (App\Communiocation\receiver_config.h)(0x6B1D451B)
+I (App\Communiocation\receiver_config.h)(0x6B1D4D3A)
+I (App\Motor\motor.h)(0x6B1D53DA)
+I (App\Motor\motor_config.h)(0x6B1D53DA)
 I (App\ALL_DATA.h)(0x6B1D37DD)
 I (App\INIT.h)(0x6B1D3461)
 I (App\sys.h)(0x6B1D37DE)
@@ -307,18 +327,18 @@ I (App\mpu6050.h)(0x6B1D37DD)
 I (App\imu.h)(0x6B1D37DD)
 I (App\Communiocation\ANO_DT.h)(0x6B1D38C5)
 I (App\Communiocation\Remote.h)(0x6B1D45A3)
-I (App\control.h)(0x6B1D37DD)
+I (App\control.h)(0x6B1D51AB)
 I (App\pid.h)(0x6B1D37DD)
 I (C:\Keil_v5\ARM\ARMCLANG\include\stdbool.h)(0x6035A4A8)
 I (App\myMath.h)(0x6B1D37DD)
 I (App\Uart1.h)(0x6B1D38C5)
 I (C:\Keil_v5\ARM\ARMCLANG\include\math.h)(0x6035A4A8)
-F (.\App\myMath.c)(0x6B1D37DD)(-xc -std=c99 --target=arm-arm-none-eabi -mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mfloat-abi=hard -c-fno-rtti -funsigned-char -fshort-enums -fshort-wchar-D__EVAL -D__MICROLIB -gdwarf-3 -Oz -ffunction-sections -Wno-packed -Wno-missing-variable-declarations -Wno-missing-prototypes -Wno-missing-noreturn -Wno-sign-conversion -Wno-nonportable-include-path -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -I ./App -I ./App/Communiocation -I ./CMSIS -I ./MDK-ARM -fno-strict-aliasing-IC:/Users/r2606/AppData/Local/Arm/Packs/Keil/STM32L4xx_DFP/2.5.0/Drivers/CMSIS/Device/ST/STM32L4xx/Include-D__UVISION_VERSION="534" -DSTM32L476xx -DSTM32L476xx-o mdk-arm/objects/mymath.o -MD)
+F (.\App\myMath.c)(0x6B1D37DD)(-xc -std=c99 --target=arm-arm-none-eabi -mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mfloat-abi=hard -c-fno-rtti -funsigned-char -fshort-enums -fshort-wchar-D__EVAL -D__MICROLIB -gdwarf-3 -Oz -ffunction-sections -Wno-packed -Wno-missing-variable-declarations -Wno-missing-prototypes -Wno-missing-noreturn -Wno-sign-conversion -Wno-nonportable-include-path -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -I ./App -I ./App/Motor -I ./App/Communiocation -I ./CMSIS -I ./MDK-ARM -fno-strict-aliasing-IC:/Users/r2606/AppData/Local/Arm/Packs/Keil/STM32L4xx_DFP/2.5.0/Drivers/CMSIS/Device/ST/STM32L4xx/Include-D__UVISION_VERSION="534" -DSTM32L476xx -DSTM32L476xx-o mdk-arm/objects/mymath.o -MD)
 I (App\myMath.h)(0x6B1D37DD)
 I (C:\Keil_v5\ARM\ARMCLANG\include\math.h)(0x6035A4A8)
 I (App\sys.h)(0x6B1D37DE)
 I (App\delay.h)(0x6B1D37DD)
-I (App\board.h)(0x6B1D45A3)
+I (App\board.h)(0x6B1D53DA)
 I (CMSIS\stm32l4xx.h)(0x6B1D37E0)
 I (CMSIS\stm32l476xx.h)(0x6B1D37E0)
 I (CMSIS\core_cm4.h)(0x6B1D37DF)
@@ -331,7 +351,9 @@ I (C:\Keil_v5\ARM\ARMCLANG\include\arm_acle.h)(0x6035A4A4)
 I (CMSIS\mpu_armv7.h)(0x6B1D37DF)
 I (CMSIS\system_stm32l4xx.h)(0x6B1D37E0)
 I (C:\Keil_v5\ARM\ARMCLANG\include\stddef.h)(0x6035A4A8)
-I (App\Communiocation\receiver_config.h)(0x6B1D451B)
+I (App\Communiocation\receiver_config.h)(0x6B1D4D3A)
+I (App\Motor\motor.h)(0x6B1D53DA)
+I (App\Motor\motor_config.h)(0x6B1D53DA)
 I (App\ALL_DATA.h)(0x6B1D37DD)
 I (App\ALL_DEFINE.h)(0x6B1D37DD)
 I (App\INIT.h)(0x6B1D3461)
@@ -345,13 +367,13 @@ I (App\mpu6050.h)(0x6B1D37DD)
 I (App\imu.h)(0x6B1D37DD)
 I (App\Communiocation\ANO_DT.h)(0x6B1D38C5)
 I (App\Communiocation\Remote.h)(0x6B1D45A3)
-I (App\control.h)(0x6B1D37DD)
+I (App\control.h)(0x6B1D51AB)
 I (App\pid.h)(0x6B1D37DD)
 I (C:\Keil_v5\ARM\ARMCLANG\include\stdbool.h)(0x6035A4A8)
 I (App\Uart1.h)(0x6B1D38C5)
-F (.\App\mpu6050.c)(0x6B1D3B1A)(-xc -std=c99 --target=arm-arm-none-eabi -mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mfloat-abi=hard -c-fno-rtti -funsigned-char -fshort-enums -fshort-wchar-D__EVAL -D__MICROLIB -gdwarf-3 -Oz -ffunction-sections -Wno-packed -Wno-missing-variable-declarations -Wno-missing-prototypes -Wno-missing-noreturn -Wno-sign-conversion -Wno-nonportable-include-path -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -I ./App -I ./App/Communiocation -I ./CMSIS -I ./MDK-ARM -fno-strict-aliasing-IC:/Users/r2606/AppData/Local/Arm/Packs/Keil/STM32L4xx_DFP/2.5.0/Drivers/CMSIS/Device/ST/STM32L4xx/Include-D__UVISION_VERSION="534" -DSTM32L476xx -DSTM32L476xx-o mdk-arm/objects/mpu6050.o -MD)
+F (.\App\mpu6050.c)(0x6B1D3B1A)(-xc -std=c99 --target=arm-arm-none-eabi -mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mfloat-abi=hard -c-fno-rtti -funsigned-char -fshort-enums -fshort-wchar-D__EVAL -D__MICROLIB -gdwarf-3 -Oz -ffunction-sections -Wno-packed -Wno-missing-variable-declarations -Wno-missing-prototypes -Wno-missing-noreturn -Wno-sign-conversion -Wno-nonportable-include-path -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -I ./App -I ./App/Motor -I ./App/Communiocation -I ./CMSIS -I ./MDK-ARM -fno-strict-aliasing-IC:/Users/r2606/AppData/Local/Arm/Packs/Keil/STM32L4xx_DFP/2.5.0/Drivers/CMSIS/Device/ST/STM32L4xx/Include-D__UVISION_VERSION="534" -DSTM32L476xx -DSTM32L476xx-o mdk-arm/objects/mpu6050.o -MD)
 I (App\ALL_DATA.h)(0x6B1D37DD)
-I (App\board.h)(0x6B1D45A3)
+I (App\board.h)(0x6B1D53DA)
 I (CMSIS\stm32l4xx.h)(0x6B1D37E0)
 I (CMSIS\stm32l476xx.h)(0x6B1D37E0)
 I (CMSIS\core_cm4.h)(0x6B1D37DF)
@@ -364,7 +386,9 @@ I (C:\Keil_v5\ARM\ARMCLANG\include\arm_acle.h)(0x6035A4A4)
 I (CMSIS\mpu_armv7.h)(0x6B1D37DF)
 I (CMSIS\system_stm32l4xx.h)(0x6B1D37E0)
 I (C:\Keil_v5\ARM\ARMCLANG\include\stddef.h)(0x6035A4A8)
-I (App\Communiocation\receiver_config.h)(0x6B1D451B)
+I (App\Communiocation\receiver_config.h)(0x6B1D4D3A)
+I (App\Motor\motor.h)(0x6B1D53DA)
+I (App\Motor\motor_config.h)(0x6B1D53DA)
 I (App\mpu6050.h)(0x6B1D37DD)
 I (App\sys.h)(0x6B1D37DE)
 I (App\delay.h)(0x6B1D37DD)
@@ -379,7 +403,7 @@ I (App\LED.h)(0x6B1D38C5)
 I (App\imu.h)(0x6B1D37DD)
 I (App\Communiocation\ANO_DT.h)(0x6B1D38C5)
 I (App\Communiocation\Remote.h)(0x6B1D45A3)
-I (App\control.h)(0x6B1D37DD)
+I (App\control.h)(0x6B1D51AB)
 I (App\pid.h)(0x6B1D37DD)
 I (C:\Keil_v5\ARM\ARMCLANG\include\stdbool.h)(0x6035A4A8)
 I (App\myMath.h)(0x6B1D37DD)
@@ -389,9 +413,9 @@ I (App\filter.h)(0x6B1D38C5)
 I (C:\Keil_v5\ARM\ARMCLANG\include\string.h)(0x6035A4A8)
 I (App\kalman.h)(0x6B1D37DD)
 I (App\Communiocation\ANO_Data_Transfer.h)(0x6B1D38C5)
-F (.\App\Communiocation\ANO_Data_Transfer.c)(0x6B1D38C5)(-xc -std=c99 --target=arm-arm-none-eabi -mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mfloat-abi=hard -c-fno-rtti -funsigned-char -fshort-enums -fshort-wchar-D__EVAL -D__MICROLIB -gdwarf-3 -Oz -ffunction-sections -Wno-packed -Wno-missing-variable-declarations -Wno-missing-prototypes -Wno-missing-noreturn -Wno-sign-conversion -Wno-nonportable-include-path -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -I ./App -I ./App/Communiocation -I ./CMSIS -I ./MDK-ARM -fno-strict-aliasing-IC:/Users/r2606/AppData/Local/Arm/Packs/Keil/STM32L4xx_DFP/2.5.0/Drivers/CMSIS/Device/ST/STM32L4xx/Include-D__UVISION_VERSION="534" -DSTM32L476xx -DSTM32L476xx-o mdk-arm/objects/ano_data_transfer.o -MD)
+F (.\App\Communiocation\ANO_Data_Transfer.c)(0x6B1D38C5)(-xc -std=c99 --target=arm-arm-none-eabi -mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mfloat-abi=hard -c-fno-rtti -funsigned-char -fshort-enums -fshort-wchar-D__EVAL -D__MICROLIB -gdwarf-3 -Oz -ffunction-sections -Wno-packed -Wno-missing-variable-declarations -Wno-missing-prototypes -Wno-missing-noreturn -Wno-sign-conversion -Wno-nonportable-include-path -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -I ./App -I ./App/Motor -I ./App/Communiocation -I ./CMSIS -I ./MDK-ARM -fno-strict-aliasing-IC:/Users/r2606/AppData/Local/Arm/Packs/Keil/STM32L4xx_DFP/2.5.0/Drivers/CMSIS/Device/ST/STM32L4xx/Include-D__UVISION_VERSION="534" -DSTM32L476xx -DSTM32L476xx-o mdk-arm/objects/ano_data_transfer.o -MD)
 I (App\Communiocation\ANO_Data_Transfer.h)(0x6B1D38C5)
-I (App\board.h)(0x6B1D45A3)
+I (App\board.h)(0x6B1D53DA)
 I (CMSIS\stm32l4xx.h)(0x6B1D37E0)
 I (CMSIS\stm32l476xx.h)(0x6B1D37E0)
 I (CMSIS\core_cm4.h)(0x6B1D37DF)
@@ -404,7 +428,9 @@ I (C:\Keil_v5\ARM\ARMCLANG\include\arm_acle.h)(0x6035A4A4)
 I (CMSIS\mpu_armv7.h)(0x6B1D37DF)
 I (CMSIS\system_stm32l4xx.h)(0x6B1D37E0)
 I (C:\Keil_v5\ARM\ARMCLANG\include\stddef.h)(0x6035A4A8)
-I (App\Communiocation\receiver_config.h)(0x6B1D451B)
+I (App\Communiocation\receiver_config.h)(0x6B1D4D3A)
+I (App\Motor\motor.h)(0x6B1D53DA)
+I (App\Motor\motor_config.h)(0x6B1D53DA)
 I (App\ALL_DATA.h)(0x6B1D37DD)
 I (App\Communiocation\nrf24l01.h)(0x6B1D38EC)
 I (App\SPI.h)(0x6B1D38C5)
@@ -421,17 +447,17 @@ I (App\mpu6050.h)(0x6B1D37DD)
 I (App\imu.h)(0x6B1D37DD)
 I (App\Communiocation\ANO_DT.h)(0x6B1D38C5)
 I (App\Communiocation\Remote.h)(0x6B1D45A3)
-I (App\control.h)(0x6B1D37DD)
+I (App\control.h)(0x6B1D51AB)
 I (App\pid.h)(0x6B1D37DD)
 I (C:\Keil_v5\ARM\ARMCLANG\include\stdbool.h)(0x6035A4A8)
 I (App\myMath.h)(0x6B1D37DD)
 I (App\Uart1.h)(0x6B1D38C5)
 F (.\App\Communiocation\ANO_Data_Transfer.h)(0x6B1D38C5)()
-F (.\App\Communiocation\ANO_DT.c)(0x6B1D45A3)(-xc -std=c99 --target=arm-arm-none-eabi -mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mfloat-abi=hard -c-fno-rtti -funsigned-char -fshort-enums -fshort-wchar-D__EVAL -D__MICROLIB -gdwarf-3 -Oz -ffunction-sections -Wno-packed -Wno-missing-variable-declarations -Wno-missing-prototypes -Wno-missing-noreturn -Wno-sign-conversion -Wno-nonportable-include-path -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -I ./App -I ./App/Communiocation -I ./CMSIS -I ./MDK-ARM -fno-strict-aliasing-IC:/Users/r2606/AppData/Local/Arm/Packs/Keil/STM32L4xx_DFP/2.5.0/Drivers/CMSIS/Device/ST/STM32L4xx/Include-D__UVISION_VERSION="534" -DSTM32L476xx -DSTM32L476xx-o mdk-arm/objects/ano_dt.o -MD)
+F (.\App\Communiocation\ANO_DT.c)(0x6B1D45A3)(-xc -std=c99 --target=arm-arm-none-eabi -mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mfloat-abi=hard -c-fno-rtti -funsigned-char -fshort-enums -fshort-wchar-D__EVAL -D__MICROLIB -gdwarf-3 -Oz -ffunction-sections -Wno-packed -Wno-missing-variable-declarations -Wno-missing-prototypes -Wno-missing-noreturn -Wno-sign-conversion -Wno-nonportable-include-path -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -I ./App -I ./App/Motor -I ./App/Communiocation -I ./CMSIS -I ./MDK-ARM -fno-strict-aliasing-IC:/Users/r2606/AppData/Local/Arm/Packs/Keil/STM32L4xx_DFP/2.5.0/Drivers/CMSIS/Device/ST/STM32L4xx/Include-D__UVISION_VERSION="534" -DSTM32L476xx -DSTM32L476xx-o mdk-arm/objects/ano_dt.o -MD)
 I (C:\Keil_v5\ARM\ARMCLANG\include\stdlib.h)(0x6035A4A8)
 I (C:\Keil_v5\ARM\ARMCLANG\include\string.h)(0x6035A4A8)
 I (App\ALL_DATA.h)(0x6B1D37DD)
-I (App\board.h)(0x6B1D45A3)
+I (App\board.h)(0x6B1D53DA)
 I (CMSIS\stm32l4xx.h)(0x6B1D37E0)
 I (CMSIS\stm32l476xx.h)(0x6B1D37E0)
 I (CMSIS\core_cm4.h)(0x6B1D37DF)
@@ -444,7 +470,9 @@ I (C:\Keil_v5\ARM\ARMCLANG\include\arm_acle.h)(0x6035A4A4)
 I (CMSIS\mpu_armv7.h)(0x6B1D37DF)
 I (CMSIS\system_stm32l4xx.h)(0x6B1D37E0)
 I (C:\Keil_v5\ARM\ARMCLANG\include\stddef.h)(0x6035A4A8)
-I (App\Communiocation\receiver_config.h)(0x6B1D451B)
+I (App\Communiocation\receiver_config.h)(0x6B1D4D3A)
+I (App\Motor\motor.h)(0x6B1D53DA)
+I (App\Motor\motor_config.h)(0x6B1D53DA)
 I (App\Communiocation\ANO_DT.h)(0x6B1D38C5)
 I (App\ALL_DEFINE.h)(0x6B1D37DD)
 I (App\INIT.h)(0x6B1D3461)
@@ -459,28 +487,28 @@ I (App\LED.h)(0x6B1D38C5)
 I (App\mpu6050.h)(0x6B1D37DD)
 I (App\imu.h)(0x6B1D37DD)
 I (App\Communiocation\Remote.h)(0x6B1D45A3)
-I (App\control.h)(0x6B1D37DD)
+I (App\control.h)(0x6B1D51AB)
 I (App\pid.h)(0x6B1D37DD)
 I (C:\Keil_v5\ARM\ARMCLANG\include\stdbool.h)(0x6035A4A8)
 I (App\myMath.h)(0x6B1D37DD)
 I (App\Uart1.h)(0x6B1D38C5)
 I (App\Communiocation\ANO_Data_Transfer.h)(0x6B1D38C5)
 F (.\App\Communiocation\ANO_DT.h)(0x6B1D38C5)()
-F (.\App\Communiocation\crsf.c)(0x6B1D48BA)(-xc -std=c99 --target=arm-arm-none-eabi -mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mfloat-abi=hard -c-fno-rtti -funsigned-char -fshort-enums -fshort-wchar-D__EVAL -D__MICROLIB -gdwarf-3 -Oz -ffunction-sections -Wno-packed -Wno-missing-variable-declarations -Wno-missing-prototypes -Wno-missing-noreturn -Wno-sign-conversion -Wno-nonportable-include-path -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -I ./App -I ./App/Communiocation -I ./CMSIS -I ./MDK-ARM -fno-strict-aliasing-IC:/Users/r2606/AppData/Local/Arm/Packs/Keil/STM32L4xx_DFP/2.5.0/Drivers/CMSIS/Device/ST/STM32L4xx/Include-D__UVISION_VERSION="534" -DSTM32L476xx -DSTM32L476xx-o mdk-arm/objects/crsf.o -MD)
+F (.\App\Communiocation\crsf.c)(0x6B1D48BA)(-xc -std=c99 --target=arm-arm-none-eabi -mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mfloat-abi=hard -c-fno-rtti -funsigned-char -fshort-enums -fshort-wchar-D__EVAL -D__MICROLIB -gdwarf-3 -Oz -ffunction-sections -Wno-packed -Wno-missing-variable-declarations -Wno-missing-prototypes -Wno-missing-noreturn -Wno-sign-conversion -Wno-nonportable-include-path -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -I ./App -I ./App/Motor -I ./App/Communiocation -I ./CMSIS -I ./MDK-ARM -fno-strict-aliasing-IC:/Users/r2606/AppData/Local/Arm/Packs/Keil/STM32L4xx_DFP/2.5.0/Drivers/CMSIS/Device/ST/STM32L4xx/Include-D__UVISION_VERSION="534" -DSTM32L476xx -DSTM32L476xx-o mdk-arm/objects/crsf.o -MD)
 I (App\Communiocation\crsf.h)(0x6B1D48BA)
 I (App\Communiocation\rc_decoder.h)(0x6B1D48BA)
 I (C:\Keil_v5\ARM\ARMCLANG\include\stdint.h)(0x6035A4A8)
-I (App\Communiocation\receiver_config.h)(0x6B1D451B)
+I (App\Communiocation\receiver_config.h)(0x6B1D4D3A)
 F (.\App\Communiocation\crsf.h)(0x6B1D48BA)()
-F (.\App\Communiocation\ibus.c)(0x6B1D48BA)(-xc -std=c99 --target=arm-arm-none-eabi -mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mfloat-abi=hard -c-fno-rtti -funsigned-char -fshort-enums -fshort-wchar-D__EVAL -D__MICROLIB -gdwarf-3 -Oz -ffunction-sections -Wno-packed -Wno-missing-variable-declarations -Wno-missing-prototypes -Wno-missing-noreturn -Wno-sign-conversion -Wno-nonportable-include-path -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -I ./App -I ./App/Communiocation -I ./CMSIS -I ./MDK-ARM -fno-strict-aliasing-IC:/Users/r2606/AppData/Local/Arm/Packs/Keil/STM32L4xx_DFP/2.5.0/Drivers/CMSIS/Device/ST/STM32L4xx/Include-D__UVISION_VERSION="534" -DSTM32L476xx -DSTM32L476xx-o mdk-arm/objects/ibus.o -MD)
+F (.\App\Communiocation\ibus.c)(0x6B1D48BA)(-xc -std=c99 --target=arm-arm-none-eabi -mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mfloat-abi=hard -c-fno-rtti -funsigned-char -fshort-enums -fshort-wchar-D__EVAL -D__MICROLIB -gdwarf-3 -Oz -ffunction-sections -Wno-packed -Wno-missing-variable-declarations -Wno-missing-prototypes -Wno-missing-noreturn -Wno-sign-conversion -Wno-nonportable-include-path -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -I ./App -I ./App/Motor -I ./App/Communiocation -I ./CMSIS -I ./MDK-ARM -fno-strict-aliasing-IC:/Users/r2606/AppData/Local/Arm/Packs/Keil/STM32L4xx_DFP/2.5.0/Drivers/CMSIS/Device/ST/STM32L4xx/Include-D__UVISION_VERSION="534" -DSTM32L476xx -DSTM32L476xx-o mdk-arm/objects/ibus.o -MD)
 I (App\Communiocation\ibus.h)(0x6B1D48BA)
 I (App\Communiocation\rc_decoder.h)(0x6B1D48BA)
 I (C:\Keil_v5\ARM\ARMCLANG\include\stdint.h)(0x6035A4A8)
-I (App\Communiocation\receiver_config.h)(0x6B1D451B)
+I (App\Communiocation\receiver_config.h)(0x6B1D4D3A)
 F (.\App\Communiocation\ibus.h)(0x6B1D48BA)()
-F (.\App\Communiocation\nrf24l01.c)(0x6B1D38C5)(-xc -std=c99 --target=arm-arm-none-eabi -mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mfloat-abi=hard -c-fno-rtti -funsigned-char -fshort-enums -fshort-wchar-D__EVAL -D__MICROLIB -gdwarf-3 -Oz -ffunction-sections -Wno-packed -Wno-missing-variable-declarations -Wno-missing-prototypes -Wno-missing-noreturn -Wno-sign-conversion -Wno-nonportable-include-path -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -I ./App -I ./App/Communiocation -I ./CMSIS -I ./MDK-ARM -fno-strict-aliasing-IC:/Users/r2606/AppData/Local/Arm/Packs/Keil/STM32L4xx_DFP/2.5.0/Drivers/CMSIS/Device/ST/STM32L4xx/Include-D__UVISION_VERSION="534" -DSTM32L476xx -DSTM32L476xx-o mdk-arm/objects/nrf24l01.o -MD)
+F (.\App\Communiocation\nrf24l01.c)(0x6B1D38C5)(-xc -std=c99 --target=arm-arm-none-eabi -mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mfloat-abi=hard -c-fno-rtti -funsigned-char -fshort-enums -fshort-wchar-D__EVAL -D__MICROLIB -gdwarf-3 -Oz -ffunction-sections -Wno-packed -Wno-missing-variable-declarations -Wno-missing-prototypes -Wno-missing-noreturn -Wno-sign-conversion -Wno-nonportable-include-path -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -I ./App -I ./App/Motor -I ./App/Communiocation -I ./CMSIS -I ./MDK-ARM -fno-strict-aliasing-IC:/Users/r2606/AppData/Local/Arm/Packs/Keil/STM32L4xx_DFP/2.5.0/Drivers/CMSIS/Device/ST/STM32L4xx/Include-D__UVISION_VERSION="534" -DSTM32L476xx -DSTM32L476xx-o mdk-arm/objects/nrf24l01.o -MD)
 I (App\ALL_DATA.h)(0x6B1D37DD)
-I (App\board.h)(0x6B1D45A3)
+I (App\board.h)(0x6B1D53DA)
 I (CMSIS\stm32l4xx.h)(0x6B1D37E0)
 I (CMSIS\stm32l476xx.h)(0x6B1D37E0)
 I (CMSIS\core_cm4.h)(0x6B1D37DF)
@@ -493,7 +521,9 @@ I (C:\Keil_v5\ARM\ARMCLANG\include\arm_acle.h)(0x6035A4A4)
 I (CMSIS\mpu_armv7.h)(0x6B1D37DF)
 I (CMSIS\system_stm32l4xx.h)(0x6B1D37E0)
 I (C:\Keil_v5\ARM\ARMCLANG\include\stddef.h)(0x6035A4A8)
-I (App\Communiocation\receiver_config.h)(0x6B1D451B)
+I (App\Communiocation\receiver_config.h)(0x6B1D4D3A)
+I (App\Motor\motor.h)(0x6B1D53DA)
+I (App\Motor\motor_config.h)(0x6B1D53DA)
 I (App\Communiocation\nrf24l01.h)(0x6B1D38EC)
 I (App\SPI.h)(0x6B1D38C5)
 I (C:\Keil_v5\ARM\ARMCLANG\include\string.h)(0x6035A4A8)
@@ -509,17 +539,17 @@ I (App\mpu6050.h)(0x6B1D37DD)
 I (App\imu.h)(0x6B1D37DD)
 I (App\Communiocation\ANO_DT.h)(0x6B1D38C5)
 I (App\Communiocation\Remote.h)(0x6B1D45A3)
-I (App\control.h)(0x6B1D37DD)
+I (App\control.h)(0x6B1D51AB)
 I (App\pid.h)(0x6B1D37DD)
 I (C:\Keil_v5\ARM\ARMCLANG\include\stdbool.h)(0x6035A4A8)
 I (App\myMath.h)(0x6B1D37DD)
 I (App\Uart1.h)(0x6B1D38C5)
 F (.\App\Communiocation\nrf24l01.h)(0x6B1D38EC)()
 F (.\App\Communiocation\rc_decoder.h)(0x6B1D48BA)()
-F (.\App\Communiocation\receiver_config.h)(0x6B1D451B)()
-F (.\App\Communiocation\remote.c)(0x6B1D48BA)(-xc -std=c99 --target=arm-arm-none-eabi -mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mfloat-abi=hard -c-fno-rtti -funsigned-char -fshort-enums -fshort-wchar-D__EVAL -D__MICROLIB -gdwarf-3 -Oz -ffunction-sections -Wno-packed -Wno-missing-variable-declarations -Wno-missing-prototypes -Wno-missing-noreturn -Wno-sign-conversion -Wno-nonportable-include-path -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -I ./App -I ./App/Communiocation -I ./CMSIS -I ./MDK-ARM -fno-strict-aliasing-IC:/Users/r2606/AppData/Local/Arm/Packs/Keil/STM32L4xx_DFP/2.5.0/Drivers/CMSIS/Device/ST/STM32L4xx/Include-D__UVISION_VERSION="534" -DSTM32L476xx -DSTM32L476xx-o mdk-arm/objects/remote.o -MD)
+F (.\App\Communiocation\receiver_config.h)(0x6B1D4D3A)()
+F (.\App\Communiocation\remote.c)(0x6B1D48BA)(-xc -std=c99 --target=arm-arm-none-eabi -mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mfloat-abi=hard -c-fno-rtti -funsigned-char -fshort-enums -fshort-wchar-D__EVAL -D__MICROLIB -gdwarf-3 -Oz -ffunction-sections -Wno-packed -Wno-missing-variable-declarations -Wno-missing-prototypes -Wno-missing-noreturn -Wno-sign-conversion -Wno-nonportable-include-path -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -I ./App -I ./App/Motor -I ./App/Communiocation -I ./CMSIS -I ./MDK-ARM -fno-strict-aliasing-IC:/Users/r2606/AppData/Local/Arm/Packs/Keil/STM32L4xx_DFP/2.5.0/Drivers/CMSIS/Device/ST/STM32L4xx/Include-D__UVISION_VERSION="534" -DSTM32L476xx -DSTM32L476xx-o mdk-arm/objects/remote.o -MD)
 I (App\ALL_DATA.h)(0x6B1D37DD)
-I (App\board.h)(0x6B1D45A3)
+I (App\board.h)(0x6B1D53DA)
 I (CMSIS\stm32l4xx.h)(0x6B1D37E0)
 I (CMSIS\stm32l476xx.h)(0x6B1D37E0)
 I (CMSIS\core_cm4.h)(0x6B1D37DF)
@@ -532,9 +562,11 @@ I (C:\Keil_v5\ARM\ARMCLANG\include\arm_acle.h)(0x6035A4A4)
 I (CMSIS\mpu_armv7.h)(0x6B1D37DF)
 I (CMSIS\system_stm32l4xx.h)(0x6B1D37E0)
 I (C:\Keil_v5\ARM\ARMCLANG\include\stddef.h)(0x6035A4A8)
-I (App\Communiocation\receiver_config.h)(0x6B1D451B)
+I (App\Communiocation\receiver_config.h)(0x6B1D4D3A)
+I (App\Motor\motor.h)(0x6B1D53DA)
+I (App\Motor\motor_config.h)(0x6B1D53DA)
 I (App\Communiocation\nrf24l01.h)(0x6B1D38EC)
-I (App\control.h)(0x6B1D37DD)
+I (App\control.h)(0x6B1D51AB)
 I (App\pid.h)(0x6B1D37DD)
 I (C:\Keil_v5\ARM\ARMCLANG\include\stdbool.h)(0x6035A4A8)
 I (App\sys.h)(0x6B1D37DE)
@@ -554,16 +586,18 @@ I (App\myMath.h)(0x6B1D37DD)
 I (App\Uart1.h)(0x6B1D38C5)
 I (C:\Keil_v5\ARM\ARMCLANG\include\math.h)(0x6035A4A8)
 I (App\Communiocation\WIFI_UFO.h)(0x6B1D38C5)
+I (App\Communiocation\rc_decoder.h)(0x6B1D48BA)
+I (App\Communiocation\crsf.h)(0x6B1D48BA)
 F (.\App\Communiocation\remote.h)(0x6B1D45A3)()
-F (.\App\Communiocation\sbus.c)(0x6B1D48BA)(-xc -std=c99 --target=arm-arm-none-eabi -mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mfloat-abi=hard -c-fno-rtti -funsigned-char -fshort-enums -fshort-wchar-D__EVAL -D__MICROLIB -gdwarf-3 -Oz -ffunction-sections -Wno-packed -Wno-missing-variable-declarations -Wno-missing-prototypes -Wno-missing-noreturn -Wno-sign-conversion -Wno-nonportable-include-path -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -I ./App -I ./App/Communiocation -I ./CMSIS -I ./MDK-ARM -fno-strict-aliasing-IC:/Users/r2606/AppData/Local/Arm/Packs/Keil/STM32L4xx_DFP/2.5.0/Drivers/CMSIS/Device/ST/STM32L4xx/Include-D__UVISION_VERSION="534" -DSTM32L476xx -DSTM32L476xx-o mdk-arm/objects/sbus.o -MD)
+F (.\App\Communiocation\sbus.c)(0x6B1D48BA)(-xc -std=c99 --target=arm-arm-none-eabi -mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mfloat-abi=hard -c-fno-rtti -funsigned-char -fshort-enums -fshort-wchar-D__EVAL -D__MICROLIB -gdwarf-3 -Oz -ffunction-sections -Wno-packed -Wno-missing-variable-declarations -Wno-missing-prototypes -Wno-missing-noreturn -Wno-sign-conversion -Wno-nonportable-include-path -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -I ./App -I ./App/Motor -I ./App/Communiocation -I ./CMSIS -I ./MDK-ARM -fno-strict-aliasing-IC:/Users/r2606/AppData/Local/Arm/Packs/Keil/STM32L4xx_DFP/2.5.0/Drivers/CMSIS/Device/ST/STM32L4xx/Include-D__UVISION_VERSION="534" -DSTM32L476xx -DSTM32L476xx-o mdk-arm/objects/sbus.o -MD)
 I (App\Communiocation\sbus.h)(0x6B1D48BA)
 I (App\Communiocation\rc_decoder.h)(0x6B1D48BA)
 I (C:\Keil_v5\ARM\ARMCLANG\include\stdint.h)(0x6035A4A8)
-I (App\Communiocation\receiver_config.h)(0x6B1D451B)
+I (App\Communiocation\receiver_config.h)(0x6B1D4D3A)
 F (.\App\Communiocation\sbus.h)(0x6B1D48BA)()
-F (.\App\Communiocation\WIFI_UFO.c)(0x6B1D38C5)(-xc -std=c99 --target=arm-arm-none-eabi -mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mfloat-abi=hard -c-fno-rtti -funsigned-char -fshort-enums -fshort-wchar-D__EVAL -D__MICROLIB -gdwarf-3 -Oz -ffunction-sections -Wno-packed -Wno-missing-variable-declarations -Wno-missing-prototypes -Wno-missing-noreturn -Wno-sign-conversion -Wno-nonportable-include-path -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -I ./App -I ./App/Communiocation -I ./CMSIS -I ./MDK-ARM -fno-strict-aliasing-IC:/Users/r2606/AppData/Local/Arm/Packs/Keil/STM32L4xx_DFP/2.5.0/Drivers/CMSIS/Device/ST/STM32L4xx/Include-D__UVISION_VERSION="534" -DSTM32L476xx -DSTM32L476xx-o mdk-arm/objects/wifi_ufo.o -MD)
+F (.\App\Communiocation\WIFI_UFO.c)(0x6B1D38C5)(-xc -std=c99 --target=arm-arm-none-eabi -mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mfloat-abi=hard -c-fno-rtti -funsigned-char -fshort-enums -fshort-wchar-D__EVAL -D__MICROLIB -gdwarf-3 -Oz -ffunction-sections -Wno-packed -Wno-missing-variable-declarations -Wno-missing-prototypes -Wno-missing-noreturn -Wno-sign-conversion -Wno-nonportable-include-path -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -I ./App -I ./App/Motor -I ./App/Communiocation -I ./CMSIS -I ./MDK-ARM -fno-strict-aliasing-IC:/Users/r2606/AppData/Local/Arm/Packs/Keil/STM32L4xx_DFP/2.5.0/Drivers/CMSIS/Device/ST/STM32L4xx/Include-D__UVISION_VERSION="534" -DSTM32L476xx -DSTM32L476xx-o mdk-arm/objects/wifi_ufo.o -MD)
 I (App\Communiocation\WIFI_UFO.h)(0x6B1D38C5)
-I (App\board.h)(0x6B1D45A3)
+I (App\board.h)(0x6B1D53DA)
 I (CMSIS\stm32l4xx.h)(0x6B1D37E0)
 I (CMSIS\stm32l476xx.h)(0x6B1D37E0)
 I (CMSIS\core_cm4.h)(0x6B1D37DF)
@@ -576,7 +610,9 @@ I (C:\Keil_v5\ARM\ARMCLANG\include\arm_acle.h)(0x6035A4A4)
 I (CMSIS\mpu_armv7.h)(0x6B1D37DF)
 I (CMSIS\system_stm32l4xx.h)(0x6B1D37E0)
 I (C:\Keil_v5\ARM\ARMCLANG\include\stddef.h)(0x6035A4A8)
-I (App\Communiocation\receiver_config.h)(0x6B1D451B)
+I (App\Communiocation\receiver_config.h)(0x6B1D4D3A)
+I (App\Motor\motor.h)(0x6B1D53DA)
+I (App\Motor\motor_config.h)(0x6B1D53DA)
 I (App\Communiocation\Remote.h)(0x6B1D45A3)
 I (App\Communiocation\ANO_DT.h)(0x6B1D38C5)
 I (App\ALL_DEFINE.h)(0x6B1D37DD)
@@ -592,7 +628,7 @@ I (C:\Keil_v5\ARM\ARMCLANG\include\stdio.h)(0x6035A4A8)
 I (App\LED.h)(0x6B1D38C5)
 I (App\mpu6050.h)(0x6B1D37DD)
 I (App\imu.h)(0x6B1D37DD)
-I (App\control.h)(0x6B1D37DD)
+I (App\control.h)(0x6B1D51AB)
 I (App\pid.h)(0x6B1D37DD)
 I (C:\Keil_v5\ARM\ARMCLANG\include\stdbool.h)(0x6035A4A8)
 I (App\myMath.h)(0x6B1D37DD)
@@ -600,7 +636,7 @@ I (App\Uart1.h)(0x6B1D38C5)
 F (.\App\Communiocation\WIFI_UFO.h)(0x6B1D38C5)()
 F (.\App\ALL_DATA.h)(0x6B1D37DD)()
 F (.\App\ALL_DEFINE.h)(0x6B1D37DD)()
-F (.\App\control.h)(0x6B1D37DD)()
+F (.\App\control.h)(0x6B1D51AB)()
 F (.\App\delay.h)(0x6B1D37DD)()
 F (.\App\filter.h)(0x6B1D38C5)()
 F (.\App\I2C.h)(0x6B1D38C5)()
@@ -617,7 +653,7 @@ F (.\App\sys.h)(0x6B1D37DE)()
 F (.\App\Uart1.h)(0x6B1D38C5)()
 F (.\App\USART3.h)(0x6B1D38C5)()
 F (.\MDK-ARM\startup_stm32l476xx.s)(0x6B1D358B)(--target=arm-arm-none-eabi -mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mfloat-abi=hard -masm=auto -c-gdwarf-3 -Wa,armasm,--pd,"__MICROLIB SETA 1" -Wa,armasm,--pd,"__EVAL SETA 1"-IC:/Users/r2606/AppData/Local/Arm/Packs/Keil/STM32L4xx_DFP/2.5.0/Drivers/CMSIS/Device/ST/STM32L4xx/Include-Wa,armasm,--pd,"__UVISION_VERSION SETA 534" -Wa,armasm,--pd,"STM32L476xx SETA 1"-o mdk-arm/objects/startup_stm32l476xx.o)
-F (.\CMSIS\system_stm32l4xx.c)(0x6B1D37E0)(-xc -std=c99 --target=arm-arm-none-eabi -mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mfloat-abi=hard -c-fno-rtti -funsigned-char -fshort-enums -fshort-wchar-D__EVAL -D__MICROLIB -gdwarf-3 -Oz -ffunction-sections -Wno-packed -Wno-missing-variable-declarations -Wno-missing-prototypes -Wno-missing-noreturn -Wno-sign-conversion -Wno-nonportable-include-path -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -I ./App -I ./App/Communiocation -I ./CMSIS -I ./MDK-ARM -fno-strict-aliasing-IC:/Users/r2606/AppData/Local/Arm/Packs/Keil/STM32L4xx_DFP/2.5.0/Drivers/CMSIS/Device/ST/STM32L4xx/Include-D__UVISION_VERSION="534" -DSTM32L476xx -DSTM32L476xx-o mdk-arm/objects/system_stm32l4xx.o -MD)
+F (.\CMSIS\system_stm32l4xx.c)(0x6B1D37E0)(-xc -std=c99 --target=arm-arm-none-eabi -mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mfloat-abi=hard -c-fno-rtti -funsigned-char -fshort-enums -fshort-wchar-D__EVAL -D__MICROLIB -gdwarf-3 -Oz -ffunction-sections -Wno-packed -Wno-missing-variable-declarations -Wno-missing-prototypes -Wno-missing-noreturn -Wno-sign-conversion -Wno-nonportable-include-path -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -I ./App -I ./App/Motor -I ./App/Communiocation -I ./CMSIS -I ./MDK-ARM -fno-strict-aliasing-IC:/Users/r2606/AppData/Local/Arm/Packs/Keil/STM32L4xx_DFP/2.5.0/Drivers/CMSIS/Device/ST/STM32L4xx/Include-D__UVISION_VERSION="534" -DSTM32L476xx -DSTM32L476xx-o mdk-arm/objects/system_stm32l4xx.o -MD)
 I (CMSIS\stm32l4xx.h)(0x6B1D37E0)
 I (CMSIS\stm32l476xx.h)(0x6B1D37E0)
 I (CMSIS\core_cm4.h)(0x6B1D37DF)
@@ -629,3 +665,121 @@ I (C:\Keil_v5\ARM\ARMCLANG\include\arm_compat.h)(0x5EE13552)
 I (C:\Keil_v5\ARM\ARMCLANG\include\arm_acle.h)(0x6035A4A4)
 I (CMSIS\mpu_armv7.h)(0x6B1D37DF)
 I (CMSIS\system_stm32l4xx.h)(0x6B1D37E0)
+F (.\App\Motor\motor_config.h)(0x6B1D53DA)()
+F (.\App\Motor\motor.c)(0x6B1D5852)(-xc -std=c99 --target=arm-arm-none-eabi -mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mfloat-abi=hard -c-fno-rtti -funsigned-char -fshort-enums -fshort-wchar-D__EVAL -D__MICROLIB -gdwarf-3 -Oz -ffunction-sections -Wno-packed -Wno-missing-variable-declarations -Wno-missing-prototypes -Wno-missing-noreturn -Wno-sign-conversion -Wno-nonportable-include-path -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -I ./App -I ./App/Motor -I ./App/Communiocation -I ./CMSIS -I ./MDK-ARM -fno-strict-aliasing-IC:/Users/r2606/AppData/Local/Arm/Packs/Keil/STM32L4xx_DFP/2.5.0/Drivers/CMSIS/Device/ST/STM32L4xx/Include-D__UVISION_VERSION="534" -DSTM32L476xx -DSTM32L476xx-o mdk-arm/objects/motor.o -MD)
+I (App\ALL_DEFINE.h)(0x6B1D37DD)
+I (App\board.h)(0x6B1D53DA)
+I (CMSIS\stm32l4xx.h)(0x6B1D37E0)
+I (CMSIS\stm32l476xx.h)(0x6B1D37E0)
+I (CMSIS\core_cm4.h)(0x6B1D37DF)
+I (C:\Keil_v5\ARM\ARMCLANG\include\stdint.h)(0x6035A4A8)
+I (CMSIS\cmsis_version.h)(0x6B1D37DE)
+I (CMSIS\cmsis_compiler.h)(0x6B1D37DE)
+I (MDK-ARM\cmsis_armclang.h)(0x6B1D37E0)
+I (C:\Keil_v5\ARM\ARMCLANG\include\arm_compat.h)(0x5EE13552)
+I (C:\Keil_v5\ARM\ARMCLANG\include\arm_acle.h)(0x6035A4A4)
+I (CMSIS\mpu_armv7.h)(0x6B1D37DF)
+I (CMSIS\system_stm32l4xx.h)(0x6B1D37E0)
+I (C:\Keil_v5\ARM\ARMCLANG\include\stddef.h)(0x6035A4A8)
+I (App\Communiocation\receiver_config.h)(0x6B1D4D3A)
+I (App\Motor\motor.h)(0x6B1D53DA)
+I (App\Motor\motor_config.h)(0x6B1D53DA)
+I (App\ALL_DATA.h)(0x6B1D37DD)
+I (App\INIT.h)(0x6B1D3461)
+I (App\sys.h)(0x6B1D37DE)
+I (App\delay.h)(0x6B1D37DD)
+I (App\I2C.h)(0x6B1D38C5)
+I (App\SPI.h)(0x6B1D38C5)
+I (App\Communiocation\nrf24l01.h)(0x6B1D38EC)
+I (App\USART3.h)(0x6B1D38C5)
+I (C:\Keil_v5\ARM\ARMCLANG\include\stdio.h)(0x6035A4A8)
+I (App\LED.h)(0x6B1D38C5)
+I (App\mpu6050.h)(0x6B1D37DD)
+I (App\imu.h)(0x6B1D37DD)
+I (App\Communiocation\ANO_DT.h)(0x6B1D38C5)
+I (App\Communiocation\Remote.h)(0x6B1D45A3)
+I (App\control.h)(0x6B1D51AB)
+I (App\pid.h)(0x6B1D37DD)
+I (C:\Keil_v5\ARM\ARMCLANG\include\stdbool.h)(0x6035A4A8)
+I (App\myMath.h)(0x6B1D37DD)
+I (App\Uart1.h)(0x6B1D38C5)
+I (App\Motor\brushless.h)(0x6B1D53DA)
+F (.\App\Motor\motor.h)(0x6B1D53DA)()
+F (.\App\Motor\brushed.c)(0x6B1D53DA)(-xc -std=c99 --target=arm-arm-none-eabi -mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mfloat-abi=hard -c-fno-rtti -funsigned-char -fshort-enums -fshort-wchar-D__EVAL -D__MICROLIB -gdwarf-3 -Oz -ffunction-sections -Wno-packed -Wno-missing-variable-declarations -Wno-missing-prototypes -Wno-missing-noreturn -Wno-sign-conversion -Wno-nonportable-include-path -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -I ./App -I ./App/Motor -I ./App/Communiocation -I ./CMSIS -I ./MDK-ARM -fno-strict-aliasing-IC:/Users/r2606/AppData/Local/Arm/Packs/Keil/STM32L4xx_DFP/2.5.0/Drivers/CMSIS/Device/ST/STM32L4xx/Include-D__UVISION_VERSION="534" -DSTM32L476xx -DSTM32L476xx-o mdk-arm/objects/brushed.o -MD)
+I (App\ALL_DEFINE.h)(0x6B1D37DD)
+I (App\board.h)(0x6B1D53DA)
+I (CMSIS\stm32l4xx.h)(0x6B1D37E0)
+I (CMSIS\stm32l476xx.h)(0x6B1D37E0)
+I (CMSIS\core_cm4.h)(0x6B1D37DF)
+I (C:\Keil_v5\ARM\ARMCLANG\include\stdint.h)(0x6035A4A8)
+I (CMSIS\cmsis_version.h)(0x6B1D37DE)
+I (CMSIS\cmsis_compiler.h)(0x6B1D37DE)
+I (MDK-ARM\cmsis_armclang.h)(0x6B1D37E0)
+I (C:\Keil_v5\ARM\ARMCLANG\include\arm_compat.h)(0x5EE13552)
+I (C:\Keil_v5\ARM\ARMCLANG\include\arm_acle.h)(0x6035A4A4)
+I (CMSIS\mpu_armv7.h)(0x6B1D37DF)
+I (CMSIS\system_stm32l4xx.h)(0x6B1D37E0)
+I (C:\Keil_v5\ARM\ARMCLANG\include\stddef.h)(0x6035A4A8)
+I (App\Communiocation\receiver_config.h)(0x6B1D4D3A)
+I (App\Motor\motor.h)(0x6B1D53DA)
+I (App\Motor\motor_config.h)(0x6B1D53DA)
+I (App\ALL_DATA.h)(0x6B1D37DD)
+I (App\INIT.h)(0x6B1D3461)
+I (App\sys.h)(0x6B1D37DE)
+I (App\delay.h)(0x6B1D37DD)
+I (App\I2C.h)(0x6B1D38C5)
+I (App\SPI.h)(0x6B1D38C5)
+I (App\Communiocation\nrf24l01.h)(0x6B1D38EC)
+I (App\USART3.h)(0x6B1D38C5)
+I (C:\Keil_v5\ARM\ARMCLANG\include\stdio.h)(0x6035A4A8)
+I (App\LED.h)(0x6B1D38C5)
+I (App\mpu6050.h)(0x6B1D37DD)
+I (App\imu.h)(0x6B1D37DD)
+I (App\Communiocation\ANO_DT.h)(0x6B1D38C5)
+I (App\Communiocation\Remote.h)(0x6B1D45A3)
+I (App\control.h)(0x6B1D51AB)
+I (App\pid.h)(0x6B1D37DD)
+I (C:\Keil_v5\ARM\ARMCLANG\include\stdbool.h)(0x6035A4A8)
+I (App\myMath.h)(0x6B1D37DD)
+I (App\Uart1.h)(0x6B1D38C5)
+I (App\Motor\brushed.h)(0x6B1D53DA)
+F (.\App\Motor\brushed.h)(0x6B1D53DA)()
+F (.\App\Motor\brushless.c)(0x6B1D53DA)(-xc -std=c99 --target=arm-arm-none-eabi -mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mfloat-abi=hard -c-fno-rtti -funsigned-char -fshort-enums -fshort-wchar-D__EVAL -D__MICROLIB -gdwarf-3 -Oz -ffunction-sections -Wno-packed -Wno-missing-variable-declarations -Wno-missing-prototypes -Wno-missing-noreturn -Wno-sign-conversion -Wno-nonportable-include-path -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -I ./App -I ./App/Motor -I ./App/Communiocation -I ./CMSIS -I ./MDK-ARM -fno-strict-aliasing-IC:/Users/r2606/AppData/Local/Arm/Packs/Keil/STM32L4xx_DFP/2.5.0/Drivers/CMSIS/Device/ST/STM32L4xx/Include-D__UVISION_VERSION="534" -DSTM32L476xx -DSTM32L476xx-o mdk-arm/objects/brushless.o -MD)
+I (App\ALL_DEFINE.h)(0x6B1D37DD)
+I (App\board.h)(0x6B1D53DA)
+I (CMSIS\stm32l4xx.h)(0x6B1D37E0)
+I (CMSIS\stm32l476xx.h)(0x6B1D37E0)
+I (CMSIS\core_cm4.h)(0x6B1D37DF)
+I (C:\Keil_v5\ARM\ARMCLANG\include\stdint.h)(0x6035A4A8)
+I (CMSIS\cmsis_version.h)(0x6B1D37DE)
+I (CMSIS\cmsis_compiler.h)(0x6B1D37DE)
+I (MDK-ARM\cmsis_armclang.h)(0x6B1D37E0)
+I (C:\Keil_v5\ARM\ARMCLANG\include\arm_compat.h)(0x5EE13552)
+I (C:\Keil_v5\ARM\ARMCLANG\include\arm_acle.h)(0x6035A4A4)
+I (CMSIS\mpu_armv7.h)(0x6B1D37DF)
+I (CMSIS\system_stm32l4xx.h)(0x6B1D37E0)
+I (C:\Keil_v5\ARM\ARMCLANG\include\stddef.h)(0x6035A4A8)
+I (App\Communiocation\receiver_config.h)(0x6B1D4D3A)
+I (App\Motor\motor.h)(0x6B1D53DA)
+I (App\Motor\motor_config.h)(0x6B1D53DA)
+I (App\ALL_DATA.h)(0x6B1D37DD)
+I (App\INIT.h)(0x6B1D3461)
+I (App\sys.h)(0x6B1D37DE)
+I (App\delay.h)(0x6B1D37DD)
+I (App\I2C.h)(0x6B1D38C5)
+I (App\SPI.h)(0x6B1D38C5)
+I (App\Communiocation\nrf24l01.h)(0x6B1D38EC)
+I (App\USART3.h)(0x6B1D38C5)
+I (C:\Keil_v5\ARM\ARMCLANG\include\stdio.h)(0x6035A4A8)
+I (App\LED.h)(0x6B1D38C5)
+I (App\mpu6050.h)(0x6B1D37DD)
+I (App\imu.h)(0x6B1D37DD)
+I (App\Communiocation\ANO_DT.h)(0x6B1D38C5)
+I (App\Communiocation\Remote.h)(0x6B1D45A3)
+I (App\control.h)(0x6B1D51AB)
+I (App\pid.h)(0x6B1D37DD)
+I (C:\Keil_v5\ARM\ARMCLANG\include\stdbool.h)(0x6035A4A8)
+I (App\myMath.h)(0x6B1D37DD)
+I (App\Uart1.h)(0x6B1D38C5)
+I (App\Motor\brushless.h)(0x6B1D53DA)
+F (.\App\Motor\brushless.h)(0x6B1D53DA)()

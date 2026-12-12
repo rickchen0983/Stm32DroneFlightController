@@ -139,6 +139,7 @@ void MotorControl(void) //Motor control
             {
                 status = WAITING_2;
             }
+            break;
         case WAITING_2: //Check for stick input after arming.
             if(Remote.thr > 1100)
             {
@@ -171,32 +172,5 @@ void MotorControl(void) //Motor control
         default:
             break;
     }
-
-        //	TIM2->CCR1 = LIMIT(MOTOR1,0,1000);  // Update PWM 1
-        //	TIM2->CCR2 = LIMIT(MOTOR2,0,1000);  // Update PWM 2
-        //	TIM3->CCR1 = LIMIT(MOTOR3,0,1000);  // Update PWM 3
-        //	TIM3->CCR2 = LIMIT(MOTOR4,0,1000);  // Update PWM 4
-        ////	TIM2->CCR3 = LIMIT(MOTOR3,0,1000);  // Update PWM 3
-        ////	TIM2->CCR4 = LIMIT(MOTOR4,0,1000);  // Update PWM 4
-
-#if (FLY_TYPE == 1 || FLY_TYPE == 2)
-
-    PWM0 = LIMIT(MOTOR1, 0, 1000); //Update PWM 1
-    PWM1 = LIMIT(MOTOR2, 0, 1000); //Update PWM 2
-    PWM2 = LIMIT(MOTOR3, 0, 1000); //Update PWM 3
-    PWM3 = LIMIT(MOTOR4, 0, 1000); //Update PWM 4
-
-#elif (FLY_TYPE >= 3)
-
-    PWM0 = 1000 + LIMIT(MOTOR1, 0, 1000); //Update PWM 1
-    PWM1 = 1000 + LIMIT(MOTOR2, 0, 1000); //Update PWM 2
-    PWM2 = 1000 + LIMIT(MOTOR3, 0, 1000); //Update PWM 3
-    PWM3 = 1000 + LIMIT(MOTOR4, 0, 1000); //Update PWM 4
-
-#else
-#error Please define FLY_TYPE!
-
-#endif
+    // The scheduler calls pwm_guard() to commit all four mixed commands.
 }
-
-/************************************END OF FILE********************************************/
