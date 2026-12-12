@@ -1,0 +1,2 @@
+Vectors OK: SP=0x20018000, Reset=0x800487d
+PASS: IRQ vectors, application symbols, HEX checksum and BIN comparison
