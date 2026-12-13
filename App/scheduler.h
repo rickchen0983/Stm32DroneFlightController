@@ -1,7 +1,7 @@
 #ifndef SCHEDULER_H
 #define SCHEDULER_H
 
-#include "board.h"
+#include "Driver_Board.h"
 
 typedef struct
 {

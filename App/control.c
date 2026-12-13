@@ -16,10 +16,10 @@
 //
 //
 //
-#include "ALL_DATA.h"
-#include "ALL_DEFINE.h"
+#include "Mid_FlightData.h"
+#include "Mid_Definitions.h"
 #include "control.h"
-#include "pid.h"
+#include "Mid_PID.h"
 
 //------------------------------------------------------------------------------
 #undef NULL

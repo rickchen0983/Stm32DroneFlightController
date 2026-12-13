@@ -16,11 +16,11 @@
 //
 //
 //
-#include "ALL_DEFINE.h"
+#include "Mid_Definitions.h"
 #include "scheduler.h"
 #include "control.h"
-#include "ANO_Data_Transfer.h"
-#include "WIFI_UFO.h"
+#include "Mid_ANO_DataTransfer.h"
+#include "Mid_WiFi_UFO.h"
 
 volatile loop_t loop;
 uint32_t time[10], time_sum;

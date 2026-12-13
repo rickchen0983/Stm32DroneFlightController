@@ -1,10 +1,10 @@
 #ifndef __CONTROL_H
 #define __CONTROL_H
 
-#include "pid.h"
-#include "sys.h"
+#include "Mid_PID.h"
+#include "Mid_System.h"
 
-#include "control_states.h"
+#include "Mid_ControlStates.h"
 
 extern void FlightPidControl(float FightControlTime);
 extern void MotorControl(void);

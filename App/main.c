@@ -1,6 +1,6 @@
 #include "INIT.h"
-#include "ALL_DEFINE.h"
-#include "lcd_status.h"
+#include "Mid_Definitions.h"
+#include "Driver_LCD_Status.h"
 #include "scheduler.h"
 
 static volatile int running;
@@ -50,6 +50,7 @@ int main(void)
     }
     board_vcp_flush();
     motor_watchdog_start();
+    // Check the display on the first loop, then every 50 ms. The LCD hardware refreshes independently.
     uint32_t last_display = SysTick_count - 50u;
     running = 1;
     for(;;)

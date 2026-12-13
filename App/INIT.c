@@ -15,15 +15,17 @@
 //
 //
 //
-#include "ALL_DEFINE.h"
+#define CONFIG_DEFINE_PID_DEFAULTS
+#include "config.h"
+#undef CONFIG_DEFINE_PID_DEFAULTS
+#include "Mid_Definitions.h"
 #include "INIT.h"
-#include "pid_config.h"
-#include "lcd_status.h"
-#include "ALL_DATA.h"
-#include "LED.h"
-#include "Uart1.h"
+#include "Driver_LCD_Status.h"
+#include "Mid_FlightData.h"
+#include "Driver_LED.h"
+#include "Driver_UART1.h"
 
-#include "ANO_Data_Transfer.h"
+#include "Mid_ANO_DataTransfer.h"
 
 ///////////////Initialize board and application//////////////////////////////////
 void ALL_Init(void)
@@ -34,6 +36,7 @@ void ALL_Init(void)
     ANO_DT_SetRestoreHandler(pid_param_Init);
     pid_param_Init();
     pwm_init();
+    // Show BOOT only if the display is ready. Startup can continue without the LCD.
     if(lcd_init())
     {
         lcd_show(LCD_BOOT);

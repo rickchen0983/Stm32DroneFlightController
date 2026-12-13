@@ -6,10 +6,10 @@ mdk-arm/objects/mymath.o: Mid\myMath.c Mid\myMath.h \
   C:\Keil_v5\ARM\ARMCLANG\Bin\..\include\arm_compat.h \
   C:\Keil_v5\ARM\ARMCLANG\Bin\..\include\arm_acle.h CMSIS\mpu_armv7.h \
   CMSIS\system_stm32l4xx.h \
-  C:\Keil_v5\ARM\ARMCLANG\Bin\..\include\stddef.h \
-  Driver\receiver_config.h Mid\ALL_DATA.h Driver\board.h Mid\motor.h \
-  Driver\Motor\motor_config.h Mid\ALL_DEFINE.h Driver\I2C.h Driver\Spi.h \
-  Mid\Communiocation\nrf_link.h Driver\nrf24l01.h Driver\USART3.h \
+  C:\Keil_v5\ARM\ARMCLANG\Bin\..\include\stddef.h config\config.h \
+  Mid\ALL_DATA.h Driver\board.h Mid\motor.h Mid\ALL_DEFINE.h \
+  Driver\I2C.h Driver\Spi.h Mid\Communiocation\nrf_link.h \
+  Driver\nrf24l01.h Driver\USART3.h \
   C:\Keil_v5\ARM\ARMCLANG\Bin\..\include\stdio.h Driver\LED.h \
   Mid\imu_samples.h Mid\imu.h Mid\Communiocation\ANO_DT.h \
   Mid\ALL_DEFINE.h Mid\Communiocation\remote.h Mid\control_states.h \

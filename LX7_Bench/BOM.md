@@ -29,5 +29,5 @@
 
 1. 先用上板與底板對孔。端部兩對孔的左右間距分別為 24 和 21 mm，中間兩對均為 27.8 mm。先鎖支柱再放開發板。
 2. 斷電下將約 120 × 56 mm 的板子沿長邊置中，左右各留約 4 mm。上板只提供承托及束帶槽，沒有替 PCB 鑽孔。檢查 USB、焊點、螺絲與束帶淨空，若會壓到元件就不要束緊。
-3. 使用本次 Keil 重建的 [BlueBird.hex](../MDK-ARM/Objects/BlueBird.hex)。保留 [ENABLE_MOTORS=0](../Driver/Motor/motor_config.h)。不接動力系統。開機應顯示 BOOT，未接感測器時顯示 MPUERR。
+3. 使用本次 Keil 重建的 [BlueBird.hex](../MDK-ARM/Objects/BlueBird.hex)。保留 [ENABLE_MOTORS=0](../config/config.h)。不接動力系統。開機應顯示 BOOT，未接感測器時顯示 MPUERR。
 4. 感測器正常後，觀察 NO RC、READY、TEST 與 LOST。TEST 只驗證解鎖邏輯。詳見 [專案說明](README.md)。

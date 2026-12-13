@@ -5,6 +5,6 @@ mdk-arm/objects/nrf24l01.o: Driver\nrf24l01.c Driver\nrf24l01.h \
   C:\Keil_v5\ARM\ARMCLANG\Bin\..\include\arm_compat.h \
   C:\Keil_v5\ARM\ARMCLANG\Bin\..\include\arm_acle.h CMSIS\mpu_armv7.h \
   CMSIS\system_stm32l4xx.h \
-  C:\Keil_v5\ARM\ARMCLANG\Bin\..\include\stddef.h \
-  Driver\receiver_config.h Driver\Spi.h Driver\delay.h \
+  C:\Keil_v5\ARM\ARMCLANG\Bin\..\include\stddef.h config\config.h \
+  Driver\Spi.h Driver\delay.h \
   C:\Keil_v5\ARM\ARMCLANG\Bin\..\include\string.h

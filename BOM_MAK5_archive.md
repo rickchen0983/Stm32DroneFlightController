@@ -41,6 +41,6 @@
 
 ## 專案對照
 
-- [接收器設定](Driver/receiver_config.h) 預設 ELRS CRSF，接收器 TX 接 PB7。核對 CH1～4 順序及 CH5 解鎖開關。
-- [馬達設定](Driver/Motor/motor_config.h) 預設無刷 PWM，ENABLE_MOTORS 為 0。先拆槳、斷開動力電源再做台架檢查。原有 PID 尚未針對這台新機驗證。
+- [接收器設定](config/config.h) 預設 ELRS CRSF，接收器 TX 接 PB7。核對 CH1～4 順序及 CH5 解鎖開關。
+- [馬達設定](config/config.h) 預設無刷 PWM，ENABLE_MOTORS 為 0。先拆槳、斷開動力電源再做台架檢查。原有 PID 尚未針對這台新機驗證。
 - [四合一電變接線圖](Wiring/Brushless_4in1.png) · [ELRS 接線圖](Wiring/ELRS_CRSF.png) · [供電與共地](Wiring/Power_GND.png) · [專案說明](README.md)

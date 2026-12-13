@@ -9,8 +9,8 @@ out=Path('build')
 out.mkdir(exist_ok=True)
 base=out/'BlueBird'
 cpu='-mcpu=cortex-m4 -mthumb -mfpu=fpv4-sp-d16 -mfloat-abi=hard'.split()
-flags='-DSTM32L476xx -ICMSIS -O2 -g3 -ffunction-sections -fdata-sections -fno-strict-aliasing -std=gnu11 -Wall -Werror'.split()
-# Middleware cannot include application headers. Drivers only see CMSIS and their own headers.
+flags='-DSTM32L476xx -Iconfig -ICMSIS -O2 -g3 -ffunction-sections -fdata-sections -fno-strict-aliasing -std=gnu11 -Wall -Werror'.split()
+# Middleware cannot include application headers. Drivers see shared config.h, CMSIS and their own headers.
 driver_paths = ['-IDriver', '-IDriver/Motor']
 mid_paths = ['-IMid', '-IMid/Communiocation', *driver_paths]
 include_paths = {
