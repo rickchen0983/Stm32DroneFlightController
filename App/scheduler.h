@@ -18,11 +18,11 @@ typedef struct
 
 void main_loop(void);
 void Loop_check(void);
-void Duty_2ms();
-void Duty_4ms();
-void Duty_6ms();
-void Duty_10ms();
-void Duty_20ms();
-void Duty_50ms();
-void Duty_1000ms();
+void task_run_flight_control(void);
+void task_poll_receiver(void);
+void task_estimate_attitude(void);
+void task_apply_rc_commands(void);
+void task_service_ano_telemetry(void);
+void task_update_leds_and_flags(void);
+void task_update_diagnostics(void);
 #endif

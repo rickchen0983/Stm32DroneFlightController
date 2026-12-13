@@ -117,7 +117,7 @@ void FlightPidControl(float dt)
     }
 }
 
-int16_t motor[4];
+
 #define MOTOR1 motor[0]
 #define MOTOR2 motor[1]
 #define MOTOR3 motor[2]

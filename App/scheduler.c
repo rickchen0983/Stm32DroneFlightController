@@ -18,6 +18,7 @@
 //
 #include "ALL_DEFINE.h"
 #include "scheduler.h"
+#include "control.h"
 #include "ANO_Data_Transfer.h"
 #include "WIFI_UFO.h"
 
@@ -25,7 +26,8 @@ volatile loop_t loop;
 uint32_t time[10], time_sum;
 uint8_t Flow_SSI_CNT, Locat_SSI_CNT, Locat_SSI, Flow_SSI, Locat_Mode;
 
-void Loop_check()
+// Called by SysTick every 2 ms.
+void Loop_check(void)
 {
     loop.cnt_2ms++;
     loop.cnt_4ms++;
@@ -37,74 +39,73 @@ void Loop_check()
 
     if(loop.check_flag >= 1)
     {
-        loop.err_flag++; // 2ms
+        loop.err_flag++; // The previous tick is still pending.
     }
     else
     {
-        loop.check_flag += 1; //Clear this flag at the end of the loop.
+        loop.check_flag += 1;
     }
 }
 
-void main_loop()
+// Dispatch due tasks in the foreground.
+void main_loop(void)
 {
     if(loop.check_flag >= 1)
     {
-
         if(loop.cnt_2ms >= 1)
         {
             loop.cnt_2ms = 0;
-
-            Duty_2ms(); //2 ms task
+            task_run_flight_control(); // Every 2 ms.
         }
         if(loop.cnt_4ms >= 2)
         {
             loop.cnt_4ms = 0;
-            Duty_4ms(); //4 ms task
+            task_poll_receiver(); // Every 4 ms.
         }
         if(loop.cnt_6ms >= 3)
         {
             loop.cnt_6ms = 0;
-            Duty_6ms(); //6 ms task
+            task_estimate_attitude(); // Every 6 ms.
         }
         if(loop.cnt_10ms >= 5)
         {
             loop.cnt_10ms = 0;
-            Duty_10ms(); //10 ms task
+            task_apply_rc_commands(); // Every 10 ms.
         }
         if(loop.cnt_20ms >= 10)
         {
             loop.cnt_20ms = 0;
-            Duty_20ms(); //20 ms task
+            task_service_ano_telemetry(); // Every 20 ms.
         }
         if(loop.cnt_50ms >= 25)
         {
             loop.cnt_50ms = 0;
-            Duty_50ms(); //50 ms task
+            task_update_leds_and_flags(); // Every 50 ms.
         }
         if(loop.cnt_1000ms >= 500)
         {
             loop.cnt_1000ms = 0;
-            Duty_1000ms(); //1000 ms task
+            task_update_diagnostics(); // Every 1000 ms.
         }
-        loop.check_flag = 0; //Mark the loop complete.
+        loop.check_flag = 0;
     }
 }
 
-/////////////////////////////////////////////////////////
-void Duty_2ms()
+// Every 2 ms. Read the IMU, run PID control and update motor commands.
+void task_run_flight_control(void)
 {
     time[0] = GetSysTime_us();
 
-    MpuGetData();             //Read gyro samples.
-    FlightPidControl(0.002f); /// Attitude control
+    MpuGetData();
+    FlightPidControl(0.002f);
     MotorControl();
-    pwm_guard(); //Motor control
+    pwm_guard();
 
     time[0] = GetSysTime_us() - time[0];
 }
 
-//////////////////////////////////////////////////////////
-void Duty_4ms()
+// Every 4 ms. Poll the receiver and decode incoming frames.
+void task_poll_receiver(void)
 {
     time[1] = GetSysTime_us();
 
@@ -118,8 +119,8 @@ void Duty_4ms()
     time[1] = GetSysTime_us() - time[1];
 }
 
-//////////////////////////////////////////////////////////
-void Duty_6ms()
+// Every 6 ms. Estimate attitude from the latest IMU samples.
+void task_estimate_attitude(void)
 {
     time[2] = GetSysTime_us();
 
@@ -128,8 +129,8 @@ void Duty_6ms()
     time[2] = GetSysTime_us() - time[2];
 }
 
-/////////////////////////////////////////////////////////
-void Duty_10ms()
+// Every 10 ms. Apply fresh RC commands to the flight controls.
+void task_apply_rc_commands(void)
 {
     time[3] = GetSysTime_us();
 
@@ -138,30 +139,29 @@ void Duty_10ms()
     time[3] = GetSysTime_us() - time[3];
 }
 
-/////////////////////////////////////////////////////////
-void Duty_20ms()
+// Every 20 ms. Service ANO telemetry over the ST-LINK virtual COM port.
+void task_service_ano_telemetry(void)
 {
     time[4] = GetSysTime_us();
 
-    ANTO_polling(); //Send ANO telemetry over the ST-LINK virtual COM port.
+    ANTO_polling();
 
     time[4] = GetSysTime_us() - time[4];
 }
 
-//////////////////////////////////////////////////////////
-void Duty_50ms()
+// Every 50 ms. Refresh the LEDs and sensor status flags.
+void task_update_leds_and_flags(void)
 {
     time[5] = GetSysTime_us();
 
-    PilotLED(); //Refresh LEDs.
-
-    Flag_Check(); //Sensor status flags
+    PilotLED();
+    Flag_Check();
 
     time[5] = GetSysTime_us() - time[5];
 }
 
-/////////////////////////////////////////////////////////////
-void Duty_1000ms()
+// Every 1000 ms. Collect link statistics, check module activity and total task times.
+void task_update_diagnostics(void)
 {
     uint8_t i;
     NRF_SSI = NRF_SSI_CNT; //Radio packet count
@@ -202,5 +202,3 @@ void Duty_1000ms()
         time_sum += time[i];
     }
 }
-
-//////////////////////////end///////////////////////////////////////////

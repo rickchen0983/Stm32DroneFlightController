@@ -9,11 +9,22 @@ out=Path('build')
 out.mkdir(exist_ok=True)
 base=out/'BlueBird'
 cpu='-mcpu=cortex-m4 -mthumb -mfpu=fpv4-sp-d16 -mfloat-abi=hard'.split()
-flags='-DSTM32L476xx -IApp -IApp/Motor -IApp/Communiocation -ICMSIS -O2 -g3 -ffunction-sections -fdata-sections -fno-strict-aliasing -std=gnu11 -Wall -Werror'.split()
+flags='-DSTM32L476xx -ICMSIS -O2 -g3 -ffunction-sections -fdata-sections -fno-strict-aliasing -std=gnu11 -Wall -Werror'.split()
+# Middleware cannot include application headers. Drivers only see CMSIS and their own headers.
+driver_paths = ['-IDriver', '-IDriver/Motor']
+mid_paths = ['-IMid', '-IMid/Communiocation', *driver_paths]
+include_paths = {
+    'App': ['-IApp', *mid_paths],
+    'Mid': mid_paths,
+    'Driver': driver_paths,
+    'CMSIS': [],
+}
 objs=[]
-for src in [*Path('App').glob('*.c'),*Path('App/Motor').glob('*.c'),*Path('App/Communiocation').glob('*.c'),*Path('CMSIS').glob('*.c'),*Path('CMSIS').glob('*.s')]:
+for src in [*sorted(Path('App').rglob('*.c')),*sorted(Path('Mid').rglob('*.c')),*sorted(Path('Driver').rglob('*.c')),*Path('CMSIS').glob('*.c'),*Path('CMSIS').glob('*.s')]:
     obj=out/(src.stem+'.o')
-    run('gcc',*cpu,*flags,'-c',src,'-o',obj)
+    if obj in objs:
+        raise ValueError(f'Duplicate object name: {obj}')
+    run('gcc',*cpu,*flags,*include_paths[src.parts[0]],'-c',src,'-o',obj)
     objs.append(obj)
 run('gcc',*cpu,'-TSTM32L476VGTX_FLASH.ld','-Wl,--gc-sections,-Map=build/BlueBird.map','--specs=nano.specs','-nostartfiles',*objs,'-lm','-o',base.with_suffix('.elf'))
 for fmt,ext in [('ihex','.hex'),('binary','.bin')]:

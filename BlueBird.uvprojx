@@ -339,7 +339,7 @@
               <MiscControls>-fno-strict-aliasing</MiscControls>
               <Define>STM32L476xx</Define>
               <Undefine></Undefine>
-              <IncludePath>.\App;.\App\Motor;.\App\Communiocation;.\CMSIS;.\MDK-ARM</IncludePath>
+              <IncludePath>.\App;.\Mid;.\Mid\Communiocation;.\Driver;.\Driver\Motor;.\CMSIS;.\MDK-ARM</IncludePath>
             </VariousControls>
           </Cads>
           <Aads>
@@ -381,192 +381,17 @@
       </TargetOption>
       <Groups>
         <Group>
-          <GroupName>Board</GroupName>
+          <GroupName>App</GroupName>
           <Files>
             <File>
-              <FileName>board.c</FileName>
+              <FileName>main.c</FileName>
               <FileType>1</FileType>
-              <FilePath>.\App\board.c</FilePath>
+              <FilePath>.\App\main.c</FilePath>
             </File>
-            <File>
-              <FileName>lcd_status.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>.\App\lcd_status.c</FilePath>
-            </File>
-            <File>
-              <FileName>board.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>.\App\board.h</FilePath>
-            </File>
-            <File>
-              <FileName>lcd_status.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>.\App\lcd_status.h</FilePath>
-            </File>
-            <File>
-              <FileName>INIT.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>.\App\INIT.c</FilePath>
-            </File>
-            <File>
-              <FileName>scheduler.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>.\App\scheduler.c</FilePath>
-            </File>
-            <File>
-              <FileName>LED.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>.\App\LED.c</FilePath>
-            </File>
-          </Files>
-        </Group>
-        <Group>
-          <GroupName>Flight</GroupName>
-          <Files>
             <File>
               <FileName>control.c</FileName>
               <FileType>1</FileType>
               <FilePath>.\App\control.c</FilePath>
-            </File>
-            <File>
-              <FileName>pid.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>.\App\pid.c</FilePath>
-            </File>
-            <File>
-              <FileName>imu.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>.\App\imu.c</FilePath>
-            </File>
-            <File>
-              <FileName>kalman.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>.\App\kalman.c</FilePath>
-            </File>
-            <File>
-              <FileName>filter.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>.\App\filter.c</FilePath>
-            </File>
-            <File>
-              <FileName>myMath.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>.\App\myMath.c</FilePath>
-            </File>
-            <File>
-              <FileName>mpu6050.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>.\App\mpu6050.c</FilePath>
-            </File>
-          </Files>
-        </Group>
-        <Group>
-          <GroupName>Communiocation</GroupName>
-          <Files>
-            <File>
-              <FileName>ANO_Data_Transfer.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>.\App\Communiocation\ANO_Data_Transfer.c</FilePath>
-            </File>
-            <File>
-              <FileName>ANO_Data_Transfer.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>.\App\Communiocation\ANO_Data_Transfer.h</FilePath>
-            </File>
-            <File>
-              <FileName>ANO_DT.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>.\App\Communiocation\ANO_DT.c</FilePath>
-            </File>
-            <File>
-              <FileName>ANO_DT.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>.\App\Communiocation\ANO_DT.h</FilePath>
-            </File>
-            <File>
-              <FileName>crsf.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>.\App\Communiocation\crsf.c</FilePath>
-            </File>
-            <File>
-              <FileName>crsf.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>.\App\Communiocation\crsf.h</FilePath>
-            </File>
-            <File>
-              <FileName>ibus.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>.\App\Communiocation\ibus.c</FilePath>
-            </File>
-            <File>
-              <FileName>ibus.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>.\App\Communiocation\ibus.h</FilePath>
-            </File>
-            <File>
-              <FileName>nrf24l01.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>.\App\Communiocation\nrf24l01.c</FilePath>
-            </File>
-            <File>
-              <FileName>nrf24l01.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>.\App\Communiocation\nrf24l01.h</FilePath>
-            </File>
-            <File>
-              <FileName>rc_decoder.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>.\App\Communiocation\rc_decoder.h</FilePath>
-            </File>
-            <File>
-              <FileName>receiver_config.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>.\App\Communiocation\receiver_config.h</FilePath>
-            </File>
-            <File>
-              <FileName>remote.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>.\App\Communiocation\remote.c</FilePath>
-            </File>
-            <File>
-              <FileName>remote.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>.\App\Communiocation\remote.h</FilePath>
-            </File>
-            <File>
-              <FileName>sbus.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>.\App\Communiocation\sbus.c</FilePath>
-            </File>
-            <File>
-              <FileName>sbus.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>.\App\Communiocation\sbus.h</FilePath>
-            </File>
-            <File>
-              <FileName>WIFI_UFO.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>.\App\Communiocation\WIFI_UFO.c</FilePath>
-            </File>
-            <File>
-              <FileName>WIFI_UFO.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>.\App\Communiocation\WIFI_UFO.h</FilePath>
-            </File>
-          </Files>
-        </Group>
-        <Group>
-          <GroupName>Headers</GroupName>
-          <Files>
-            <File>
-              <FileName>ALL_DATA.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>.\App\ALL_DATA.h</FilePath>
-            </File>
-            <File>
-              <FileName>ALL_DEFINE.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>.\App\ALL_DEFINE.h</FilePath>
             </File>
             <File>
               <FileName>control.h</FileName>
@@ -574,24 +399,9 @@
               <FilePath>.\App\control.h</FilePath>
             </File>
             <File>
-              <FileName>delay.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>.\App\delay.h</FilePath>
-            </File>
-            <File>
-              <FileName>filter.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>.\App\filter.h</FilePath>
-            </File>
-            <File>
-              <FileName>I2C.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>.\App\I2C.h</FilePath>
-            </File>
-            <File>
-              <FileName>imu.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>.\App\imu.h</FilePath>
+              <FileName>INIT.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\App\INIT.c</FilePath>
             </File>
             <File>
               <FileName>INIT.h</FileName>
@@ -599,54 +409,334 @@
               <FilePath>.\App\INIT.h</FilePath>
             </File>
             <File>
-              <FileName>kalman.h</FileName>
+              <FileName>pid_config.h</FileName>
               <FileType>5</FileType>
-              <FilePath>.\App\kalman.h</FilePath>
+              <FilePath>.\App\pid_config.h</FilePath>
             </File>
             <File>
-              <FileName>LED.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>.\App\LED.h</FilePath>
-            </File>
-            <File>
-              <FileName>mpu6050.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>.\App\mpu6050.h</FilePath>
-            </File>
-            <File>
-              <FileName>myMath.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>.\App\myMath.h</FilePath>
-            </File>
-            <File>
-              <FileName>pid.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>.\App\pid.h</FilePath>
+              <FileName>scheduler.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\App\scheduler.c</FilePath>
             </File>
             <File>
               <FileName>scheduler.h</FileName>
               <FileType>5</FileType>
               <FilePath>.\App\scheduler.h</FilePath>
             </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>Mid</GroupName>
+          <Files>
             <File>
-              <FileName>Spi.h</FileName>
+              <FileName>ALL_DATA.h</FileName>
               <FileType>5</FileType>
-              <FilePath>.\App\Spi.h</FilePath>
+              <FilePath>.\Mid\ALL_DATA.h</FilePath>
+            </File>
+            <File>
+              <FileName>ALL_DEFINE.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\Mid\ALL_DEFINE.h</FilePath>
+            </File>
+            <File>
+              <FileName>ANO_Data_Transfer.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Mid\Communiocation\ANO_Data_Transfer.c</FilePath>
+            </File>
+            <File>
+              <FileName>ANO_Data_Transfer.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\Mid\Communiocation\ANO_Data_Transfer.h</FilePath>
+            </File>
+            <File>
+              <FileName>ANO_DT.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Mid\Communiocation\ANO_DT.c</FilePath>
+            </File>
+            <File>
+              <FileName>ANO_DT.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\Mid\Communiocation\ANO_DT.h</FilePath>
+            </File>
+            <File>
+              <FileName>crsf.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Mid\Communiocation\crsf.c</FilePath>
+            </File>
+            <File>
+              <FileName>crsf.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\Mid\Communiocation\crsf.h</FilePath>
+            </File>
+            <File>
+              <FileName>ibus.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Mid\Communiocation\ibus.c</FilePath>
+            </File>
+            <File>
+              <FileName>ibus.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\Mid\Communiocation\ibus.h</FilePath>
+            </File>
+            <File>
+              <FileName>nrf_link.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Mid\Communiocation\nrf_link.c</FilePath>
+            </File>
+            <File>
+              <FileName>nrf_link.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\Mid\Communiocation\nrf_link.h</FilePath>
+            </File>
+            <File>
+              <FileName>rc_decoder.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\Mid\Communiocation\rc_decoder.h</FilePath>
+            </File>
+            <File>
+              <FileName>remote.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Mid\Communiocation\remote.c</FilePath>
+            </File>
+            <File>
+              <FileName>remote.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\Mid\Communiocation\remote.h</FilePath>
+            </File>
+            <File>
+              <FileName>sbus.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Mid\Communiocation\sbus.c</FilePath>
+            </File>
+            <File>
+              <FileName>sbus.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\Mid\Communiocation\sbus.h</FilePath>
+            </File>
+            <File>
+              <FileName>WIFI_UFO.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Mid\Communiocation\WIFI_UFO.c</FilePath>
+            </File>
+            <File>
+              <FileName>WIFI_UFO.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\Mid\Communiocation\WIFI_UFO.h</FilePath>
+            </File>
+            <File>
+              <FileName>control_states.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\Mid\control_states.h</FilePath>
+            </File>
+            <File>
+              <FileName>filter.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Mid\filter.c</FilePath>
+            </File>
+            <File>
+              <FileName>filter.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\Mid\filter.h</FilePath>
+            </File>
+            <File>
+              <FileName>flight_data.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Mid\flight_data.c</FilePath>
+            </File>
+            <File>
+              <FileName>imu.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Mid\imu.c</FilePath>
+            </File>
+            <File>
+              <FileName>imu.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\Mid\imu.h</FilePath>
+            </File>
+            <File>
+              <FileName>imu_samples.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Mid\imu_samples.c</FilePath>
+            </File>
+            <File>
+              <FileName>imu_samples.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\Mid\imu_samples.h</FilePath>
+            </File>
+            <File>
+              <FileName>kalman.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Mid\kalman.c</FilePath>
+            </File>
+            <File>
+              <FileName>kalman.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\Mid\kalman.h</FilePath>
+            </File>
+            <File>
+              <FileName>motor.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Mid\motor.c</FilePath>
+            </File>
+            <File>
+              <FileName>motor.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\Mid\motor.h</FilePath>
+            </File>
+            <File>
+              <FileName>myMath.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Mid\myMath.c</FilePath>
+            </File>
+            <File>
+              <FileName>myMath.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\Mid\myMath.h</FilePath>
+            </File>
+            <File>
+              <FileName>pid.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Mid\pid.c</FilePath>
+            </File>
+            <File>
+              <FileName>pid.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\Mid\pid.h</FilePath>
             </File>
             <File>
               <FileName>sys.h</FileName>
               <FileType>5</FileType>
-              <FilePath>.\App\sys.h</FilePath>
+              <FilePath>.\Mid\sys.h</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>Driver</GroupName>
+          <Files>
+            <File>
+              <FileName>board.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Driver\board.c</FilePath>
+            </File>
+            <File>
+              <FileName>board.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\Driver\board.h</FilePath>
+            </File>
+            <File>
+              <FileName>delay.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\Driver\delay.h</FilePath>
+            </File>
+            <File>
+              <FileName>I2C.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\Driver\I2C.h</FilePath>
+            </File>
+            <File>
+              <FileName>lcd_status.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Driver\lcd_status.c</FilePath>
+            </File>
+            <File>
+              <FileName>lcd_status.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\Driver\lcd_status.h</FilePath>
+            </File>
+            <File>
+              <FileName>LED.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Driver\LED.c</FilePath>
+            </File>
+            <File>
+              <FileName>LED.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\Driver\LED.h</FilePath>
+            </File>
+            <File>
+              <FileName>brushed.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Driver\Motor\brushed.c</FilePath>
+            </File>
+            <File>
+              <FileName>brushed.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\Driver\Motor\brushed.h</FilePath>
+            </File>
+            <File>
+              <FileName>brushless.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Driver\Motor\brushless.c</FilePath>
+            </File>
+            <File>
+              <FileName>brushless.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\Driver\Motor\brushless.h</FilePath>
+            </File>
+            <File>
+              <FileName>motor_config.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\Driver\Motor\motor_config.h</FilePath>
+            </File>
+            <File>
+              <FileName>motor_pwm.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Driver\Motor\motor_pwm.c</FilePath>
+            </File>
+            <File>
+              <FileName>motor_pwm.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\Driver\Motor\motor_pwm.h</FilePath>
+            </File>
+            <File>
+              <FileName>mpu6050.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Driver\mpu6050.c</FilePath>
+            </File>
+            <File>
+              <FileName>mpu6050.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\Driver\mpu6050.h</FilePath>
+            </File>
+            <File>
+              <FileName>nrf24l01.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Driver\nrf24l01.c</FilePath>
+            </File>
+            <File>
+              <FileName>nrf24l01.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\Driver\nrf24l01.h</FilePath>
+            </File>
+            <File>
+              <FileName>receiver_config.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\Driver\receiver_config.h</FilePath>
+            </File>
+            <File>
+              <FileName>receiver_uart.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Driver\receiver_uart.c</FilePath>
+            </File>
+            <File>
+              <FileName>receiver_uart.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\Driver\receiver_uart.h</FilePath>
+            </File>
+            <File>
+              <FileName>Spi.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\Driver\Spi.h</FilePath>
             </File>
             <File>
               <FileName>Uart1.h</FileName>
               <FileType>5</FileType>
-              <FilePath>.\App\Uart1.h</FilePath>
+              <FilePath>.\Driver\Uart1.h</FilePath>
             </File>
             <File>
               <FileName>USART3.h</FileName>
               <FileType>5</FileType>
-              <FilePath>.\App\USART3.h</FilePath>
+              <FilePath>.\Driver\USART3.h</FilePath>
             </File>
           </Files>
         </Group>
@@ -662,46 +752,6 @@
               <FileName>system_stm32l4xx.c</FileName>
               <FileType>1</FileType>
               <FilePath>.\CMSIS\system_stm32l4xx.c</FilePath>
-            </File>
-          </Files>
-        </Group>
-        <Group>
-          <GroupName>Motor</GroupName>
-          <Files>
-            <File>
-              <FileName>motor_config.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>.\App\Motor\motor_config.h</FilePath>
-            </File>
-            <File>
-              <FileName>motor.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>.\App\Motor\motor.c</FilePath>
-            </File>
-            <File>
-              <FileName>motor.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>.\App\Motor\motor.h</FilePath>
-            </File>
-            <File>
-              <FileName>brushed.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>.\App\Motor\brushed.c</FilePath>
-            </File>
-            <File>
-              <FileName>brushed.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>.\App\Motor\brushed.h</FilePath>
-            </File>
-            <File>
-              <FileName>brushless.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>.\App\Motor\brushless.c</FilePath>
-            </File>
-            <File>
-              <FileName>brushless.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>.\App\Motor\brushless.h</FilePath>
             </File>
           </Files>
         </Group>
